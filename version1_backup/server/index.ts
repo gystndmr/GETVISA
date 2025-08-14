@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { ChatManager } from "./websocket";
 
 const app = express();
 app.use(express.json({ limit: '50mb' }));
@@ -10,6 +11,15 @@ app.use(express.urlencoded({ extended: false, limit: '50mb' }));
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
+  
+  // Debug API requests
+  if (path.startsWith("/api")) {
+    console.log(`🔍 API REQUEST: ${req.method} ${path}`);
+    if (req.method === "POST") {
+      console.log(`🔍 Headers:`, req.headers);
+      console.log(`🔍 Body preview:`, JSON.stringify(req.body).substring(0, 100));
+    }
+  }
   let capturedJsonResponse: Record<string, any> | undefined = undefined;
 
   const originalResJson = res.json;
@@ -68,4 +78,7 @@ app.use((req, res, next) => {
   }, () => {
     log(`serving on port ${port}`);
   });
+
+  // Initialize WebSocket chat system (disabled for debugging)
+  // new ChatManager(server);
 })();

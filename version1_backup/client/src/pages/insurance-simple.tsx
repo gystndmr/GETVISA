@@ -20,9 +20,67 @@ import newTurkeyLogo from "@assets/ChatGPT Image 18 Tem 2025 01_37_34_1752880645
 import diverseTravelersBg from "@assets/ChatGPT Image 23 Tem 2025 15_14_53_1753272924608.png";
 import { useLanguage } from "@/contexts/LanguageContext";
 
+// Country flag mapping function
+const getCountryFlag = (countryCode: string): string => {
+  const flags: { [key: string]: string } = {
+    // Original countries
+    'AFG': '🇦🇫', 'DZA': '🇩🇿', 'ATG': '🇦🇬', 'ARM': '🇦🇲', 'AUS': '🇦🇺', 
+    'BHS': '🇧🇸', 'BGD': '🇧🇩', 'BRB': '🇧🇧', 'BMU': '🇧🇲', 'BTN': '🇧🇹',
+    'KHM': '🇰🇭', 'CPV': '🇨🇻', 'CHN': '🇨🇳', 'HRV': '🇭🇷', 'DMA': '🇩🇲',
+    'DOM': '🇩🇴', 'TLS': '🇹🇱', 'EGY': '🇪🇬', 'GNQ': '🇬🇶', 'EST': '🇪🇪',
+    'FJI': '🇫🇯', 'GRD': '🇬🇩', 'HTI': '🇭🇹', 'HKG': '🇭🇰', 'IND': '🇮🇳',
+    'IRQ': '🇮🇶', 'JAM': '🇯🇲', 'LVA': '🇱🇻', 'LBY': '🇱🇾', 'LTU': '🇱🇹',
+    'MDV': '🇲🇻', 'MUS': '🇲🇺', 'MEX': '🇲🇽', 'NAM': '🇳🇦', 'NPL': '🇳🇵',
+    'PAK': '🇵🇰', 'PSE': '🇵🇸', 'PHL': '🇵🇭', 'LCA': '🇱🇨', 'VCT': '🇻🇨',
+    'SEN': '🇸🇳', 'SLB': '🇸🇧', 'ZAF': '🇿🇦', 'LKA': '🇱🇰', 'SUR': '🇸🇷',
+    'TWN': '🇹🇼', 'VUT': '🇻🇺', 'VNM': '🇻🇳', 'YEM': '🇾🇪', 'RUS': '🇷🇺',
+    
+    // Major countries
+    'USA': '🇺🇸', 'GBR': '🇬🇧', 'DEU': '🇩🇪', 'FRA': '🇫🇷', 'JPN': '🇯🇵',
+    'CAN': '🇨🇦', 'ITA': '🇮🇹', 'ESP': '🇪🇸', 'NLD': '🇳🇱', 'BRA': '🇧🇷',
+    'NGA': '🇳🇬', 'IRN': '🇮🇷', 'SYR': '🇸🇾', 
+    
+    // New countries added
+    'TUR': '🇹🇷', 'ARG': '🇦🇷', 'CHE': '🇨🇭', 'AUT': '🇦🇹', 'BEL': '🇧🇪',
+    'DNK': '🇩🇰', 'FIN': '🇫🇮', 'NOR': '🇳🇴', 'SWE': '🇸🇪', 'PRT': '🇵🇹',
+    'GRC': '🇬🇷', 'POL': '🇵🇱', 'CZE': '🇨🇿', 'HUN': '🇭🇺', 'SVK': '🇸🇰',
+    'SVN': '🇸🇮', 'ROU': '🇷🇴', 'BGR': '🇧🇬', 'LUX': '🇱🇺', 'IRL': '🇮🇪',
+    'ISL': '🇮🇸', 'MLT': '🇲🇹', 'CYP': '🇨🇾', 'KOR': '🇰🇷', 'PRK': '🇰🇵',
+    'MNG': '🇲🇳', 'KAZ': '🇰🇿', 'KGZ': '🇰🇬', 'TJK': '🇹🇯', 'TKM': '🇹🇲',
+    'UZB': '🇺🇿', 'AZE': '🇦🇿', 'GEO': '🇬🇪', 'THA': '🇹🇭', 'MYS': '🇲🇾',
+    'SGP': '🇸🇬', 'IDN': '🇮🇩', 'LAO': '🇱🇦', 'MMR': '🇲🇲', 'BRN': '🇧🇳',
+    'SAU': '🇸🇦', 'ARE': '🇦🇪', 'QAT': '🇶🇦', 'BHR': '🇧🇭', 'KWT': '🇰🇼',
+    'OMN': '🇴🇲', 'JOR': '🇯🇴', 'LBN': '🇱🇧', 'ISR': '🇮🇱', 'MAR': '🇲🇦',
+    'TUN': '🇹🇳', 'ETH': '🇪🇹', 'KEN': '🇰🇪', 'UGA': '🇺🇬', 'TZA': '🇹🇿',
+    'ZWE': '🇿🇼', 'ZMB': '🇿🇲', 'BWA': '🇧🇼', 'GHA': '🇬🇭', 'CIV': '🇨🇮',
+    'CMR': '🇨🇲', 'AGO': '🇦🇴', 'MOZ': '🇲🇿', 'MDG': '🇲🇬', 'GTM': '🇬🇹',
+    'BLZ': '🇧🇿', 'HND': '🇭🇳', 'SLV': '🇸🇻', 'NIC': '🇳🇮', 'CRI': '🇨🇷',
+    'PAN': '🇵🇦', 'COL': '🇨🇴', 'VEN': '🇻🇪', 'GUY': '🇬🇾', 'ECU': '🇪🇨',
+    'PER': '🇵🇪', 'BOL': '🇧🇴', 'PRY': '🇵🇾', 'URY': '🇺🇾', 'CHL': '🇨🇱',
+    'NZL': '🇳🇿', 'PNG': '🇵🇬', 'WSM': '🇼🇸', 'TON': '🇹🇴', 'KIR': '🇰🇮',
+    'TUV': '🇹🇻', 'NRU': '🇳🇷', 'PLW': '🇵🇼', 'MHL': '🇲🇭', 'FSM': '🇫🇲',
+    
+    // Balkan and other new countries  
+    'ALB': '🇦🇱', 'MKD': '🇲🇰', 'SRB': '🇷🇸', 'BIH': '🇧🇦', 'MNE': '🇲🇪',
+    'XKX': '🇽🇰', 'CUB': '🇨🇺', 'TTO': '🇹🇹', 'GGY': '🇬🇬', 'JEY': '🇯🇪',
+    'IMN': '🇮🇲', 'DJI': '🇩🇯', 'ERI': '🇪🇷', 'GMB': '🇬🇲', 'GIN': '🇬🇳',
+    'GNB': '🇬🇼', 'LSO': '🇱🇸', 'LBR': '🇱🇷', 'MLI': '🇲🇱', 'MRT': '🇲🇷',
+    'NER': '🇳🇪', 'RWA': '🇷🇼', 'STP': '🇸🇹', 'SLE': '🇸🇱', 'SOM': '🇸🇴',
+    'SSD': '🇸🇸', 'SDN': '🇸🇩', 'SWZ': '🇸🇿', 'TGO': '🇹🇬', 'TCD': '🇹🇩',
+    'CAR': '🇨🇫', 'COD': '🇨🇩', 'COG': '🇨🇬', 'GAB': '🇬🇦', 'BFA': '🇧🇫',
+    'BDI': '🇧🇮', 'COM': '🇰🇲', 'SYC': '🇸🇨', 'MWI': '🇲🇼'
+  };
+  
+  return flags[countryCode] || '🌍';
+};
+
 export default function Insurance() {
   const { t } = useLanguage();
   const [selectedProduct, setSelectedProduct] = useState<InsuranceProduct | null>(null);
+  const [dateErrors, setDateErrors] = useState({
+    travelDate: "",
+    returnDate: ""
+  });
   
   // Get country from URL parameters
   const urlParams = new URLSearchParams(window.location.search);
@@ -41,12 +99,54 @@ export default function Insurance() {
     dateOfBirth: "",
   });
   const [parentIdPhotos, setParentIdPhotos] = useState<File[]>([]);
+  const [motherIdPhotos, setMotherIdPhotos] = useState<File[]>([]);
+  const [fatherIdPhotos, setFatherIdPhotos] = useState<File[]>([]);
   const [showRetry, setShowRetry] = useState(false);
   const [currentOrderId, setCurrentOrderId] = useState<string>("");
   const [showPaymentForm, setShowPaymentForm] = useState(false);
   const [paymentData, setPaymentData] = useState<any>(null);
   const [paymentRedirectUrl, setPaymentRedirectUrl] = useState<string>("");
   const { toast } = useToast();
+
+  // Date validation function
+  const validateDates = (travelDate: string, returnDate: string) => {
+    const newErrors = { travelDate: "", returnDate: "" };
+    
+    if (travelDate) {
+      const travel = new Date(travelDate);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      
+      if (travel.getTime() < today.getTime()) {
+        newErrors.travelDate = "Travel date cannot be in the past";
+      }
+    }
+    
+    if (travelDate && returnDate) {
+      const travel = new Date(travelDate);
+      const returnD = new Date(returnDate);
+      
+      if (returnD.getTime() <= travel.getTime()) {
+        newErrors.returnDate = "Return date must be after travel date";
+      }
+    }
+    
+    setDateErrors(newErrors);
+  };
+
+  // Handle input changes
+  const handleInputChange = (key: string, value: string) => {
+    const newData = { ...applicationData, [key]: value };
+    setApplicationData(newData);
+    
+    // Validate dates whenever travel or return date changes
+    if (key === 'travelDate' || key === 'returnDate') {
+      validateDates(
+        key === 'travelDate' ? value : newData.travelDate,
+        key === 'returnDate' ? value : newData.returnDate
+      );
+    }
+  };
 
   const { data: products = [], isLoading } = useQuery({
     queryKey: ["/api/insurance/products"],
@@ -90,21 +190,27 @@ export default function Insurance() {
       const tripDurationDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
       
       // Prepare parent ID photos data for under 18
-      const parentIdPhotosData = parentIdPhotos.length > 0 ? 
-        await Promise.all(parentIdPhotos.map(async (file) => {
+      const allParentPhotos = [...motherIdPhotos, ...fatherIdPhotos];
+      const parentIdPhotosData = allParentPhotos.length > 0 ? 
+        await Promise.all(allParentPhotos.map(async (file, index) => {
           const base64 = await new Promise<string>((resolve) => {
             const reader = new FileReader();
             reader.onload = () => resolve(reader.result as string);
             reader.readAsDataURL(file);
           });
-          return { name: file.name, data: base64 };
+          const isMotherPhoto = index < motherIdPhotos.length;
+          return { 
+            name: file.name, 
+            data: base64,
+            type: isMotherPhoto ? 'mother' : 'father'
+          };
         })) : null;
 
       // First create the insurance application
       const applicationResponse = await apiRequest("POST", "/api/insurance/applications", {
         ...applicationData,
         productId: selectedProduct.id,
-        totalAmount: selectedProduct.price,
+        totalAmount: selectedProduct.price.toString(), // Ensure it's a string as expected by schema
         tripDurationDays: tripDurationDays,
         dateOfBirth: applicationData.dateOfBirth,
         parentIdPhotos: parentIdPhotosData,
@@ -137,9 +243,9 @@ export default function Insurance() {
             
             // Always show success toast first
             toast({
-              title: t('insurance.payment.created'),
-              description: `${t('insurance.payment.redirecting')} ${t('order')}: ${applicationData2.applicationNumber}`,
-              duration: 5000,
+              title: "Payment Link Created",
+              description: `Redirecting to payment... Order: ${applicationData2.applicationNumber}`,
+              duration: 3000,
             });
             
             // For all devices: Direct location.href redirect
@@ -218,13 +324,6 @@ export default function Insurance() {
       });
     },
   });
-
-  const handleInputChange = (field: string, value: string) => {
-    setApplicationData(prev => ({
-      ...prev,
-      [field]: value,
-    }));
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -352,10 +451,10 @@ export default function Insurance() {
     
     const actualAge = age - (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate()) ? 1 : 0);
 
-    if (actualAge < 18 && parentIdPhotos.length === 0) {
+    if (actualAge < 18 && motherIdPhotos.length === 0 && fatherIdPhotos.length === 0) {
       toast({
-        title: "Parent ID Required",
-        description: "Upload parent ID photos for under 18",
+        title: "Parent ID Photos Required",
+        description: "At least one parent's ID photos are required for applicants under 18",
         variant: "destructive",
       });
       return;
@@ -428,10 +527,10 @@ export default function Insurance() {
             {/* Transparent styled boxes for header text */}
             <div className="inline-block mb-4">
               <div className="bg-black/70 text-white px-8 py-4 text-2xl sm:text-3xl lg:text-4xl font-bold mb-2">
-                New Insurance
+                {t('insurance.header.new')}
               </div>
               <div className="bg-blue-500/80 text-white px-6 py-3 text-lg sm:text-xl lg:text-2xl font-semibold">
-                Covid-19
+                {t('insurance.header.covid19')}
               </div>
             </div>
           </div>
@@ -531,10 +630,10 @@ export default function Insurance() {
                           <SelectValue placeholder="Select your nationality" />
                         </SelectTrigger>
                         <SelectContent>
-                          {countries.map((country) => (
-                            <SelectItem key={country.id} value={country.name}>
+                          {countries.sort((a: any, b: any) => a.name.localeCompare(b.name)).map((country: any) => (
+                            <SelectItem key={country.code || country.id} value={country.name}>
                               <div className="flex items-center gap-2">
-                                <span className="text-lg">{country.flag}</span>
+                                <span className="text-lg">{getCountryFlag(country.code)}</span>
                                 <span>{country.name}</span>
                               </div>
                             </SelectItem>
@@ -544,14 +643,21 @@ export default function Insurance() {
                     </div>
                     
                     <div>
-                      <Label>Travel Date *</Label>
+                      <Label>Travel Date * (Cannot be in the past)</Label>
                       <div className="grid grid-cols-3 gap-2">
                         <Select
                           value={applicationData.travelDate ? applicationData.travelDate.split('-')[2] : ''}
                           onValueChange={(day) => {
                             const parts = applicationData.travelDate ? applicationData.travelDate.split('-') : [new Date().getFullYear().toString(), '01', '01'];
                             const year = parts[0]; const month = parts[1];
-                            handleInputChange("travelDate", `${year}-${month}-${day.padStart(2, '0')}`);
+                            const newDate = `${year}-${month}-${day.padStart(2, '0')}`;
+                            setApplicationData(prev => ({ ...prev, travelDate: newDate }));
+                            
+                            // Validate dates
+                            const hasRealParts = year && year !== 'undefined' && month && month !== 'undefined' && day && day !== 'undefined';
+                            if (hasRealParts) {
+                              validateDates(newDate, applicationData.returnDate);
+                            }
                           }}
                         >
                           <SelectTrigger>
@@ -569,7 +675,14 @@ export default function Insurance() {
                           onValueChange={(month) => {
                             const parts = applicationData.travelDate ? applicationData.travelDate.split('-') : [new Date().getFullYear().toString(), '01', '01'];
                             const year = parts[0]; const day = parts[2];
-                            handleInputChange("travelDate", `${year}-${month.padStart(2, '0')}-${day}`);
+                            const newDate = `${year}-${month.padStart(2, '0')}-${day}`;
+                            setApplicationData(prev => ({ ...prev, travelDate: newDate }));
+                            
+                            // Validate dates
+                            const hasRealParts = year && year !== 'undefined' && month && month !== 'undefined' && day && day !== 'undefined';
+                            if (hasRealParts) {
+                              validateDates(newDate, applicationData.returnDate);
+                            }
                           }}
                         >
                           <SelectTrigger>
@@ -600,7 +713,14 @@ export default function Insurance() {
                           onValueChange={(year) => {
                             const parts = applicationData.travelDate ? applicationData.travelDate.split('-') : [new Date().getFullYear().toString(), '01', '01'];
                             const month = parts[1]; const day = parts[2];
-                            handleInputChange("travelDate", `${year}-${month}-${day}`);
+                            const newDate = `${year}-${month}-${day}`;
+                            setApplicationData(prev => ({ ...prev, travelDate: newDate }));
+                            
+                            // Validate dates
+                            const hasRealParts = year && year !== 'undefined' && month && month !== 'undefined' && day && day !== 'undefined';
+                            if (hasRealParts) {
+                              validateDates(newDate, applicationData.returnDate);
+                            }
                           }}
                         >
                           <SelectTrigger>
@@ -613,6 +733,9 @@ export default function Insurance() {
                           </SelectContent>
                         </Select>
                       </div>
+                      {dateErrors.travelDate && (
+                        <p className="text-red-500 text-sm mt-1">{dateErrors.travelDate}</p>
+                      )}
                     </div>
                     
                     <div>
@@ -623,7 +746,14 @@ export default function Insurance() {
                           onValueChange={(day) => {
                             const parts = applicationData.returnDate ? applicationData.returnDate.split('-') : [new Date().getFullYear().toString(), '01', '01'];
                             const year = parts[0]; const month = parts[1];
-                            handleInputChange("returnDate", `${year}-${month}-${day.padStart(2, '0')}`);
+                            const newDate = `${year}-${month}-${day.padStart(2, '0')}`;
+                            setApplicationData(prev => ({ ...prev, returnDate: newDate }));
+                            
+                            // Validate dates
+                            const hasRealParts = year && year !== 'undefined' && month && month !== 'undefined' && day && day !== 'undefined';
+                            if (hasRealParts) {
+                              validateDates(applicationData.travelDate, newDate);
+                            }
                           }}
                         >
                           <SelectTrigger>
@@ -641,7 +771,14 @@ export default function Insurance() {
                           onValueChange={(month) => {
                             const parts = applicationData.returnDate ? applicationData.returnDate.split('-') : [new Date().getFullYear().toString(), '01', '01'];
                             const year = parts[0]; const day = parts[2];
-                            handleInputChange("returnDate", `${year}-${month.padStart(2, '0')}-${day}`);
+                            const newDate = `${year}-${month.padStart(2, '0')}-${day}`;
+                            setApplicationData(prev => ({ ...prev, returnDate: newDate }));
+                            
+                            // Validate dates
+                            const hasRealParts = year && year !== 'undefined' && month && month !== 'undefined' && day && day !== 'undefined';
+                            if (hasRealParts) {
+                              validateDates(applicationData.travelDate, newDate);
+                            }
                           }}
                         >
                           <SelectTrigger>
@@ -672,7 +809,14 @@ export default function Insurance() {
                           onValueChange={(year) => {
                             const parts = applicationData.returnDate ? applicationData.returnDate.split('-') : [new Date().getFullYear().toString(), '01', '01'];
                             const month = parts[1]; const day = parts[2];
-                            handleInputChange("returnDate", `${year}-${month}-${day}`);
+                            const newDate = `${year}-${month}-${day}`;
+                            setApplicationData(prev => ({ ...prev, returnDate: newDate }));
+                            
+                            // Validate dates
+                            const hasRealParts = year && year !== 'undefined' && month && month !== 'undefined' && day && day !== 'undefined';
+                            if (hasRealParts) {
+                              validateDates(applicationData.travelDate, newDate);
+                            }
                           }}
                         >
                           <SelectTrigger>
@@ -685,6 +829,9 @@ export default function Insurance() {
                           </SelectContent>
                         </Select>
                       </div>
+                      {dateErrors.returnDate && (
+                        <p className="text-red-500 text-sm mt-1">{dateErrors.returnDate}</p>
+                      )}
                     </div>
 
                     <div>
@@ -783,20 +930,61 @@ export default function Insurance() {
                         </p>
                         <div>
                           <Label htmlFor="parentIds" className="text-sm sm:text-base">Parent ID Photos *</Label>
-                          <Input
-                            id="parentIds"
-                            type="file"
-                            multiple
-                            accept="image/*"
-                            onChange={(e) => {
-                              const files = Array.from(e.target.files || []);
-                              setParentIdPhotos(files);
-                            }}
-                            className="mt-2 text-sm"
-                            required
-                          />
+                          <div className="space-y-4">
+                            {/* Mother's ID */}
+                            <div className="border border-pink-200 bg-pink-50 rounded p-3">
+                              <Label className="text-pink-800 font-semibold text-sm">👩 Mother's ID Photos</Label>
+                              <Input
+                                type="file"
+                                multiple
+                                accept="image/*"
+                                onChange={(e) => {
+                                  const files = Array.from(e.target.files || []);
+                                  if (files.length > 2) {
+                                    toast({
+                                      title: "Too Many Files",
+                                      description: "Maximum 2 photos for mother's ID (front and back)",
+                                      variant: "destructive",
+                                    });
+                                    return;
+                                  }
+                                  setMotherIdPhotos(files);
+                                }}
+                                className="mt-2 text-sm"
+                              />
+                              {motherIdPhotos.length > 0 && (
+                                <p className="text-xs text-green-600 mt-1">✓ {motherIdPhotos.length} file(s) selected</p>
+                              )}
+                            </div>
+
+                            {/* Father's ID */}
+                            <div className="border border-blue-200 bg-blue-50 rounded p-3">
+                              <Label className="text-blue-800 font-semibold text-sm">👨 Father's ID Photos</Label>
+                              <Input
+                                type="file"
+                                multiple
+                                accept="image/*"
+                                onChange={(e) => {
+                                  const files = Array.from(e.target.files || []);
+                                  if (files.length > 2) {
+                                    toast({
+                                      title: "Too Many Files", 
+                                      description: "Maximum 2 photos for father's ID (front and back)",
+                                      variant: "destructive",
+                                    });
+                                    return;
+                                  }
+                                  setFatherIdPhotos(files);
+                                }}
+                                className="mt-2 text-sm"
+                              />
+                              {fatherIdPhotos.length > 0 && (
+                                <p className="text-xs text-green-600 mt-1">✓ {fatherIdPhotos.length} file(s) selected</p>
+                              )}
+                            </div>
+                          </div>
                           <p className="text-xs text-gray-500 mt-2">
-                            Upload front side of parent ID cards (JPG, PNG format)
+                            Upload front and back sides of parent ID cards (JPG, PNG format)
                           </p>
                         </div>
                       </div>
