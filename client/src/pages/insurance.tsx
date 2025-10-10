@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Shield, CheckCircle, Calendar, MapPin, Star, Crown } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { PaytriotPaymentModal } from "@/components/paytriot-payment-modal";
+import { PaytriotPaymentModal } from "@/components/payment-form";
 import teamPhoto from "@/assets/team-photo-new.png";
 import type { InsuranceProduct } from "@shared/schema";
 
