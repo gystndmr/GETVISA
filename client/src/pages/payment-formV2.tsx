@@ -28,6 +28,7 @@ export default function PaymentFormV2() {
   const [expiryYear, setExpiryYear] = useState("");
   const [cvv, setCvv] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isCardFlipped, setIsCardFlipped] = useState(false);
 
   useEffect(() => {
     if (!applicationNumber || !amount || amount <= 0) {
@@ -56,7 +57,7 @@ export default function PaymentFormV2() {
   };
 
   const handleCvvChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value.replace(/\D/g, "").slice(0, 4);
+    const value = e.target.value.replace(/\D/g, "").slice(0, 3);
     setCvv(value);
   };
 
@@ -255,32 +256,72 @@ export default function PaymentFormV2() {
           <div className="lg:col-span-3">
             <Card className="bg-white shadow-xl border-0">
               <CardContent className="p-8">
-                {/* 3D Credit Card Visual */}
-                <div className="mb-8 relative">
-                  <div className="bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 rounded-2xl p-6 shadow-2xl transform hover:scale-105 transition-transform duration-300">
-                    <div className="flex justify-between items-start mb-8">
-                      <div className="w-12 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-md shadow-lg"></div>
-                      <svg className="w-10 h-8 text-white/80" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
-                      </svg>
-                    </div>
-                    <div className="mb-6">
-                      <p className="text-white/90 text-xl tracking-widest font-mono" data-testid="display-card-number">
-                        {cardNumber || "1234 1234 1234 1234"}
-                      </p>
-                    </div>
-                    <div className="flex justify-between items-end">
-                      <div>
-                        <p className="text-white/70 text-xs mb-1">CARD HOLDER</p>
-                        <p className="text-white font-semibold uppercase tracking-wide" data-testid="display-card-holder">
-                          {cardHolderName || "NAME SURNAME"}
+                {/* 3D Credit Card Visual with Flip Animation */}
+                <div className="mb-8 relative h-56" style={{ perspective: '1000px' }}>
+                  <div 
+                    className="relative w-full h-full transition-transform duration-700"
+                    style={{ 
+                      transformStyle: 'preserve-3d',
+                      transform: isCardFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'
+                    }}
+                  >
+                    {/* Front of Card */}
+                    <div 
+                      className="absolute w-full h-full bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 rounded-2xl p-6 shadow-2xl"
+                      style={{ 
+                        backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden'
+                      }}
+                    >
+                      <div className="flex justify-between items-start mb-8">
+                        <div className="w-12 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-md shadow-lg"></div>
+                        <svg className="w-10 h-8 text-white/80" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                        </svg>
+                      </div>
+                      <div className="mb-6">
+                        <p className="text-white/90 text-xl tracking-widest font-mono" data-testid="display-card-number">
+                          {cardNumber || "1234 1234 1234 1234"}
                         </p>
                       </div>
-                      <div className="text-right">
-                        <p className="text-white/70 text-xs mb-1">VALID THRU</p>
-                        <p className="text-white font-semibold" data-testid="display-expiry">
-                          {expiryMonth && expiryYear ? `${expiryMonth}/${expiryYear.slice(-2)}` : "MM/YY"}
-                        </p>
+                      <div className="flex justify-between items-end">
+                        <div>
+                          <p className="text-white/70 text-xs mb-1">CARD HOLDER</p>
+                          <p className="text-white font-semibold uppercase tracking-wide" data-testid="display-card-holder">
+                            {cardHolderName || "NAME SURNAME"}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-white/70 text-xs mb-1">VALID THRU</p>
+                          <p className="text-white font-semibold" data-testid="display-expiry">
+                            {expiryMonth && expiryYear ? `${expiryMonth}/${expiryYear.slice(-2)}` : "MM/YY"}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Back of Card */}
+                    <div 
+                      className="absolute w-full h-full bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 rounded-2xl shadow-2xl"
+                      style={{ 
+                        backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
+                        transform: 'rotateY(180deg)'
+                      }}
+                    >
+                      <div className="w-full h-12 bg-black mt-6"></div>
+                      <div className="px-6 mt-6">
+                        <div className="bg-white/90 rounded p-2 flex justify-end items-center h-10">
+                          <span className="text-gray-800 font-mono text-lg tracking-wider px-3">
+                            {cvv || "•••"}
+                          </span>
+                        </div>
+                        <p className="text-white/70 text-xs mt-2 text-right">CVV</p>
+                      </div>
+                      <div className="absolute bottom-6 right-6">
+                        <svg className="w-12 h-10 text-white/60" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                        </svg>
                       </div>
                     </div>
                   </div>
@@ -366,8 +407,10 @@ export default function PaymentFormV2() {
                           placeholder="•••"
                           value={cvv}
                           onChange={handleCvvChange}
+                          onFocus={() => setIsCardFlipped(true)}
+                          onBlur={() => setIsCardFlipped(false)}
                           className="h-12 text-xl tracking-wider border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                          maxLength={4}
+                          maxLength={3}
                           data-testid="input-cvv"
                           required
                         />
