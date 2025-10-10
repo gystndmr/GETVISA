@@ -1,0 +1,306 @@
+1 3-D Secure Authentication
+1.1 Background
+3-D Secure authentication is an additional fraud prevention scheme that is
+available to all Merchants using the Payment Gateway.
+It allows Cardholder’s to assign a password to their card that is then verified
+whenever a transaction is processed through a site that supports the use of
+the scheme. The addition of password protection allows extra security on
+transactions that are processed online.
+3-D Secure stands for 3 Domain Server, there are 3 parties that are involved
+in the 3-D Secure process:
+ The company the purchase is being made from.
+ The Acquiring Bank (the bank of the company)
+ VISA and MasterCard (the card issuers themselves)
+The gateway supports 3-D Secure as implemented by Visa and Mastercard
+and marketed under the brand names of Verified by VISA (VBV) and
+MasterCard Secure Code (MSC). Implementations by American Express
+(SafeKey) and JCB (J/Secure) are not currently supported.
+3-D Secure is also the only fraud prevention scheme that is available that
+offers Merchants liability cover for transactions that are verified by the checks.
+This provides additional protection to Merchants using the scheme as
+opposed to those that do not.
+DIRECT
+INTEGRATION GUIDE
+V10.00
+For further help, please telephone 01895 476795 or email admin@paytriot.co.uk
+- 23 -
+1.2 Benefits & Limitations
+1.2.1 Benefits
+ Instant: The results are available immediately and returned as part of
+the transaction
+ Flexible: The checks can be managed independently allowing you the
+upmost control over how the results are used.
+ Automatic: The checks can be configured to automatically decline
+transaction where required.
+ Liability Shift: The main benefit to companies using the 3-D Secure
+scheme is the availability of a liability shift for a successfully
+authenticated transaction. This offers protection by the card issuers
+against charge backs as the liability is assumed. Note: You will need to
+check with your Acquirer for the exact terms on liability shifts.
+ No extra cost: There are no extra costs to add 3-D Secure onto your
+gateway account. Your Acquirer may charge to add this onto your
+Merchant Account however you may also find that your transaction
+charges lower as a result of using 3-D Secure.
+ Easy management: The 3-D Secure scheme is controlled within the
+Merchant Management System (MMS).
+1.2.2 Limitations
+ Chargebacks can still occur: Fully authenticated 3-D Secure
+transactions do not guarantee a liability shift; this is decided on the
+discretion of your Acquirer.
+ Not all cards are supported: At the moment the gateway does not
+support 3-D Secure for Amex, JCB or Diner’s club cards.
+DIRECT
+INTEGRATION GUIDE
+V10.00
+For further help, please telephone 01895 476795 or email admin@paytriot.co.uk
+- 24 -
+1.3 Implementation
+If your Merchant account is setup for 3-D Secure the Gateway will require
+further authentication details provided by the 3-D Secure system.
+1.3.1 Initial Request (Verify Enrolment)
+If no 3-D Secure authentication details are provided in the initial request the
+Gateway will determine if the transaction is eligible for 3-D Secure by
+checking if the card is enrolled in the 3-D Secure scheme.
+If the Gateway determines that the transaction is not eligible for 3-D Secure
+then it will continue and process it as normal transaction without 3-D Secure
+unless the threeDSRequired request field indicates that the transaction
+should be aborted instead.
+If the Gateway determines that the transaction is eligible it will respond with a
+responseCode of 65802 (3DS AUTHENTICATION REQUIRED) and
+included in the response will be a threeDSACSURL field containing the URL
+required to contact the ACS on and a threeDSMD and threeDSPaReq to
+send to the provided URL. The latter two values must be posted to the
+provided ACS URL as the fields MD and PaReq along with a TermUrl field
+provided by the yourself which must contain the URL of a page on the
+Merchant’s server to return to when authentication has been completed.
+1.3.2 Continuation Request (Check Authentication & Authorise)
+On completion of the 3-D Secure authentication the ACS will post the original
+MD along with a PaRes value to the TermUrl provided. These values should
+then be sent to the Gateway in the threeDSMD and threeDSPaRes fields of
+a new request. This new request will check the 3-D Secure authentication
+and then either complete or abort the transaction depending on the
+authentication result and the your preferences, either sent in the
+threeDSPref field on set in the Merchant Management System (MMS).
+If you would like an example of a 3-D Secure integration, please refer to our
+sample code Appendix A-17.1.
+1.3.3 External Authentication Request
+You can choose to obtain the 3-D Secure authentication details from a thirdparty, in which case they should provide them as part of a standard request.
+If the Gateway receives valid third-party authentication details, then it will use
+those and not attempt to contact the 3-D Secure system itself.
+DIRECT
+INTEGRATION GUIDE
+V10.00
+For further help, please telephone 01895 476795 or email admin@paytriot.co.uk
+- 25 -
+1.4 Request Fields
+1.4.1 Initial Request
+These fields should be sent in addition to basic request fields in section 2.1.
+Field Name Mandatory? Description
+merchantName No1 Merchant name to use on 3DS form.
+merchantWebsite No1 Merchant website to use on 3DS form.
+threeDSRequired No2
+Is 3DS required for this transaction?
+Possible values are:
+N – 3DS is not required.
+Y – Abort if 3DS is not enabled.
+threeDSCheckPref No1 List of threeDSCheck response values
+that are to be accepted, any other value
+will cause the transaction to be declined.
+Value is a comma separated list containing
+one or more of the following values: ‘not
+known', 'not checked', ' not
+authenticated', 'attempted
+authentication', 'authenticated’.
+1 If the value is not supplied than the default account preferences will be used.
+2 The default value is Y if 3-D Secure is enabled on the Merchant Account, otherwise N
+
+1.4.1 Continuation Request
+These fields may be sent alone.
+Field Name Mandatory? Description
+threeDSMD Yes The value of the threeDSMD field in the
+initial Gateway response.
+threeDSPaRes Yes The value of the PaRes field POSTed back
+from the Access Control Sever (ACS)
+Note: It is only necessary to send the threeDSMD and the threeDSPaRes in
+the continuation request as the threeDSMD will identify the Merchant Account
+and initial request. The message does not need to be signed. However you
+can send any of the normal request fields to modify or supplement the initial
+request. Any card details and transaction amount sent in the second request
+must match those used in the first request, or the second request will fail with
+a responseCode of 64442 (REQUEST MISMATCH).
+DIRECT
+INTEGRATION GUIDE
+V10.00
+For further help, please telephone 01895 476795 or email admin@paytriot.co.uk
+- 26 -
+1.4.1 External Authentication Request
+These fields should be sent in addition to basic request fields from section
+2.1.
+Field Name Mandatory? Description
+threeDSEnrolled If 3DS
+enabled
+The 3DS enrolment status for the credit
+card.
+Refer to appendix A-3 for details.
+Possible values are:
+Y – Enrolled.
+N - Not Enrolled.
+U - Unable to Verify.
+threeDSAuthenticated If 3DS
+enrolled
+The 3DS authentication status for the
+credit card.
+Refer to appendix A-3 for details.
+Possible values are:
+Y - Authentication Successful.
+N - Not Authenticated.
+U - Unable to Authenticate.
+A - Attempted Authentication.
+threeDSXID If 3DS
+authenticated
+The unique identifier for the transaction in
+the 3DS system.
+threeDSECI If 3DS
+authenticated
+The Electronic Commerce Indicator (ECI).
+threeDSCAVV If 3DS
+authenticated
+The Cardholder Authentication Verification
+Value (CAVV).
+Note: If 3-D Secure is not enabled for the Merchant Account then any 3-D
+Secure authentication fields sent in the request are ignored and the
+transaction is processed as normal without 3-D Secure.
+DIRECT
+INTEGRATION GUIDE
+V10.00
+For further help, please telephone 01895 476795 or email admin@paytriot.co.uk
+- 27 -
+1.5 Response Fields
+1.5.1 Initial Response
+These fields will be returned in addition to the request fields from section 5.4.1
+and the basic response fields in section 0.
+Field Name Returned? Description
+threeDSEnabled Always Is 3DS enabled for this Merchant Account?
+Possible values are:
+N – Merchant Account is not enabled.
+Y – Merchant Account is enabled.
+threeDSXID If 3DS
+enabled
+The unique identifier for the transaction in
+the 3DS system.
+threeDSVETimestamp If 3DS
+enabled
+The time the card was checked for 3DS
+enrolment.
+threeDSEnrolled If 3DS
+enabled
+The 3DS enrolment status for the credit
+card.
+Refer to appendix A-3 for details.
+Possible values are:
+Y – Enrolled.
+N - Not Enrolled.
+U - Unable to Verify.
+E - Error Verifying Enrolment.
+threeDSMS If 3DS
+enabled
+Value to return in the continuation request.
+Can be sent to the Access Control Server
+(ACS) in its MD field or stored locally by
+your server.
+threeDSACSURL If 3DS
+enrolled
+The URL of the Access Control Server
+(ACS) to which the Payer Authentication
+Request (PaReq) should be sent.
+threeDSPaReq If 3DS
+enrolled
+Payer Authentication Request (PaReq)
+that is sent to the Access Control Server
+(ACS) in order to verify the 3DS status of
+the credit card.
+DIRECT
+INTEGRATION GUIDE
+V10.00
+For further help, please telephone 01895 476795 or email admin@paytriot.co.uk
+- 28 -
+1.5.2 Continuation Response
+These fields will be returned in addition to the request fields from section
+5.4.1, the initial response fields in section 5.5.1 and the basic response fields
+in section 0.
+Field Name Returned? Description
+threeDSPaRes If 3DS
+enrolled
+Payer Authentication Response (PaRes)
+that is returned from the Access Control
+Server (ACS) determining the 3DS status
+of the credit card.
+threeDSCATimestamp If 3DS
+enrolled
+The time the card was checked for 3DS
+authentication.
+threeDSAuthenticated If 3DS
+enrolled
+The 3DS authentication status for the
+credit card.
+Refer to appendix A-3 for details.
+Possible values are:
+Y - Authentication Successful.
+N - Not Authenticated.
+U - Unable to Authenticate.
+A - Attempted Authentication.
+E - Error Checking Authentication..
+threeDSECI If 3DS
+authenticated
+This contains a two digit Electronic
+Commerce Indicator (ECI) value, which is
+to be submitted in a credit card
+authorisation message.
+This value indicates to the processor that
+the Customer data in the authorisation
+message has been authenticated.
+The data contained within this property is
+only valid if the threeDSAuthenticated
+value is Y or A.
+threeDSCAVV If 3DS
+authenticated
+This contains a 28-byte Base-64 encoded
+Cardholder Authentication Verification
+Value (CAVV).
+The data contained within this property is
+only valid if the threeDSAuthenticated
+value is Y or A.
+threeDSCAVVAlgorithm If 3DS
+authenticated
+This contains the one digit value which
+indicates the algorithm used by the Access
+Control Server (ACS) to generate the
+CAVV.
+The data contained within this property is
+only valid if the threeDSAuthenticated
+value is Y or A.
+DIRECT
+INTEGRATION GUIDE
+V10.00
+For further help, please telephone 01895 476795 or email admin@paytriot.co.uk
+- 29 -
+Field Name Returned? Description
+threeDSErrorCode If 3DS error Any error response code returned by the
+Access Control Server (ACS) should there
+be an error in determining the card’s 3DS
+status.
+threeDSErrorDescription If 3DS error Any error response description returned by
+the Access Control Server (ACS) should
+there be an error in determining the card's
+3DS status.
+1.5.3 External Authentication Response
+These fields will be returned in addition to the request fields from section 5.4.3
+and the basic response fields in section 0.
+Field Name Returned? Description
+threeDSEnabled Always Is 3DS enabled for this Merchant Account?
+Possible values are:
+N – Merchant Account is not enabled.
+Y – Merchant Account is enabled.
+Note: If 3-D Secure is not enabled for the Merchant Account then any 3-D
+Secure authentication fields sent in the request are ignored and the
+transaction is processed as normal without 3-D Secure.
