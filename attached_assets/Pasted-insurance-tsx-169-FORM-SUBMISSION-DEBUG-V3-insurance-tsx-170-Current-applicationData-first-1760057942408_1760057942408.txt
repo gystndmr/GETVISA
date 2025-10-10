@@ -1,0 +1,42 @@
+insurance.tsx:169 === FORM SUBMISSION DEBUG V3 ===
+insurance.tsx:170 Current applicationData: {firstName: 'Baris Hasan', lastName: 'Topal', email: 'hasantopal0234@gmail.com', phone: '05379177071', nationality: 'Azerbaijan', …}
+insurance.tsx:171 selectedProduct: {id: 174, name: '7 Days Coverage', description: 'Comprehensive travel insurance for 7 days in Turkey', price: '114.00', coverage: {…}, …}
+insurance.tsx:172 Form validation starting...
+insurance.tsx:273 === DATE VALIDATION DEBUG ===
+insurance.tsx:274 Travel Date String: 2025-10-13
+insurance.tsx:275 Travel Date Object: Mon Oct 13 2025 03:00:00 GMT+0300 (GMT+03:00)
+insurance.tsx:276 Today: Fri Oct 10 2025 00:00:00 GMT+0300 (GMT+03:00)
+insurance.tsx:277 travelDate < today: false
+insurance.tsx:278 travelDate.getTime(): 1760313600000
+insurance.tsx:279 today.getTime(): 1760043600000
+insurance.tsx:347 ALL VALIDATIONS PASSED - SUBMITTING FORM
+chunk-WERSD76P.js?v=37ee0ecc:18625 [Violation] 'setTimeout' handler took 53ms
+insurance.tsx:122 [Insurance] Application created - Response data: Response {type: 'basic', url: 'https://8701b4e1-cedf-4dfb-ac33-22a9c94291f3-00-7w…ga4gl.riker.replit.dev/api/insurance/applications', redirected: false, status: 201, ok: true, …}
+insurance.tsx:123 [Insurance] Field check: {applicationNumber: undefined, totalAmount: undefined, firstName: undefined, lastName: undefined, email: undefined, …}
+insurance.tsx:141 [Insurance] Redirect URL: /payment-form?applicationNumber=UNKNOWN&amount=0&customerName=Unknown&customerEmail=&customerPhone=
+payment-form.tsx:33 [Payment Form] Invalid params: {applicationNumber: 'UNKNOWN', amount: 0} Error Component Stack
+    at PaymentForm (payment-form.tsx:14:27)
+    at Route (wouter.js?v=37ee0ecc:323:16)
+    at Switch (wouter.js?v=37ee0ecc:379:17)
+    at Router (<anonymous>)
+    at Provider (chunk-DAKDTFIW.js?v=37ee0ecc:48:15)
+    at TooltipProvider (@radix-ui_react-tooltip.js?v=37ee0ecc:60:5)
+    at LanguageProvider (LanguageContext.tsx:43:36)
+    at QueryClientProvider (@tanstack_react-query.js?v=37ee0ecc:2805:3)
+    at App (<anonymous>)
+overrideMethod @ hook.js:608
+(anonim) @ payment-form.tsx:33
+commitHookEffectListMount @ chunk-WERSD76P.js?v=37ee0ecc:16915
+commitPassiveMountOnFiber @ chunk-WERSD76P.js?v=37ee0ecc:18156
+commitPassiveMountEffects_complete @ chunk-WERSD76P.js?v=37ee0ecc:18129
+commitPassiveMountEffects_begin @ chunk-WERSD76P.js?v=37ee0ecc:18119
+commitPassiveMountEffects @ chunk-WERSD76P.js?v=37ee0ecc:18109
+flushPassiveEffectsImpl @ chunk-WERSD76P.js?v=37ee0ecc:19490
+flushPassiveEffects @ chunk-WERSD76P.js?v=37ee0ecc:19447
+commitRootImpl @ chunk-WERSD76P.js?v=37ee0ecc:19416
+commitRoot @ chunk-WERSD76P.js?v=37ee0ecc:19277
+performSyncWorkOnRoot @ chunk-WERSD76P.js?v=37ee0ecc:18895
+flushSyncCallbacks @ chunk-WERSD76P.js?v=37ee0ecc:9119
+(anonim) @ chunk-WERSD76P.js?v=37ee0ecc:18627Bu hata hakkında daha fazla bilgi edinin
+payment-form?applicationNumber=UNKNOWN&amount=0&customerName=Unknown&customerEmail=&customerPhone=:1 [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) <input data-replit-metadata=​"client/​src/​pages/​payment-form.tsx:​234:​20" data-component-name=​"Input" type=​"password" class=​"flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:​border-0 file:​bg-transparent file:​text-sm file:​font-medium file:​text-foreground placeholder:​text-muted-foreground focus-visible:​outline-none focus-visible:​ring-2 focus-visible:​ring-ring focus-visible:​ring-offset-2 disabled:​cursor-not-allowed disabled:​opacity-50 md:​text-sm" id=​"cvv" placeholder=​"•••" maxlength=​"4" required data-testid=​"input-cvv" value>​flex
+chunk-WERSD76P.js?v=37ee0ecc:18625 [Violation] 'setTimeout' handler took 143ms
