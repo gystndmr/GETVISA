@@ -32,6 +32,9 @@ export default function PaymentFormV2() {
   const [isCardFlipped, setIsCardFlipped] = useState(false);
 
   useEffect(() => {
+    // Scroll to top when page loads
+    window.scrollTo(0, 0);
+
     if (!orderRef || !amount || amount <= 0) {
       console.error('[Payment FormV2] Invalid params:', { orderRef, amount, paymentType });
       toast({
@@ -241,37 +244,6 @@ export default function PaymentFormV2() {
                     </p>
                   </div>
                 </div>
-
-                {/* Payment Method */}
-                <div className="flex items-start gap-3 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                  <CreditCard className="w-5 h-5 text-blue-600 mt-0.5" />
-                  <div className="flex-1">
-                    <p className="text-xs text-blue-700 font-medium mb-1">Payment method:</p>
-                    <p className="text-sm font-semibold text-blue-900">Credit Card</p>
-                  </div>
-                </div>
-
-                {/* Phone Number */}
-                <div className="flex items-start gap-3 p-4 bg-purple-50 rounded-lg border border-purple-200">
-                  <Phone className="w-5 h-5 text-purple-600 mt-0.5" />
-                  <div className="flex-1">
-                    <p className="text-xs text-purple-700 font-medium mb-1">Phone Number:</p>
-                    <p className="text-sm font-semibold text-purple-900" data-testid="text-phone">
-                      {customerPhone || 'N/A'}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Email */}
-                <div className="flex items-start gap-3 p-4 bg-indigo-50 rounded-lg border border-indigo-200">
-                  <Mail className="w-5 h-5 text-indigo-600 mt-0.5" />
-                  <div className="flex-1">
-                    <p className="text-xs text-indigo-700 font-medium mb-1">Email:</p>
-                    <p className="text-sm font-semibold text-indigo-900 break-all" data-testid="text-email">
-                      {customerEmail || 'N/A'}
-                    </p>
-                  </div>
-                </div>
               </CardContent>
             </Card>
           </div>
@@ -465,11 +437,6 @@ export default function PaymentFormV2() {
                       </span>
                     )}
                   </Button>
-
-                  {/* Security Notice */}
-                  <p className="text-xs text-center text-gray-500 mt-4">
-                    Your payment is secured by Paytriot. Card details are encrypted and never stored on our servers.
-                  </p>
                 </form>
               </CardContent>
             </Card>
