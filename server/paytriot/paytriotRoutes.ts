@@ -185,7 +185,7 @@ export function registerPaytriotRoutes(app: Express): void {
     }
   });
 
-  app.post("/paytriot/3ds-callback", async (req: Request, res: Response) => {
+  app.post("/api/paytriot/3ds-callback", async (req: Request, res: Response) => {
     try {
       const { MD, PaRes } = req.body;
 
