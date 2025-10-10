@@ -115,6 +115,25 @@ export function registerPaytriotRoutes(app: Express): void {
       if (result.status === "success") {
         // CRITICAL: Purge card data immediately on direct success (PCI compliance)
         if (txKey) tempTransactions.delete(txKey);
+        
+        // ✅ Update DB and trigger email
+        try {
+          const base = `${req.protocol}://${req.get("host")}`;
+          const resp = await fetch(`${base}/api/payment/update-status`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              orderRef,
+              paymentStatus: "success",
+              xref: result.xref,
+            }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          console.log("[Paytriot] update-status ->", resp.status, data);
+        } catch (e: any) {
+          console.warn("[Paytriot] update-status call failed:", e?.message || e);
+        }
+        
         console.log("[Paytriot] Direct success - purged card data from memory");
       } else if (result.status === "3ds_required" && result.md) {
         // CRITICAL: Sanitize payload before storing for 3DS (PCI compliance)
