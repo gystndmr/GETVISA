@@ -1,0 +1,133 @@
+2|evisatr-api  | 🔍 API REQUEST: POST /api/paytriot/sale
+2|evisatr-api  | 🔍 Headers: {
+2|evisatr-api  |   host: 'evisatr.com.tr',
+2|evisatr-api  |   'x-real-ip': '88.253.154.86',
+2|evisatr-api  |   'x-forwarded-for': '88.253.154.86',
+2|evisatr-api  |   'x-forwarded-proto': 'https',
+2|evisatr-api  |   'content-length': '327',
+2|evisatr-api  |   'sec-ch-ua-platform': '"Windows"',
+2|evisatr-api  |   'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36',
+2|evisatr-api  |   'sec-ch-ua': '"Google Chrome";v="141", "Not?A_Brand";v="8", "Chromium";v="141"',
+2|evisatr-api  |   'content-type': 'application/json',
+2|evisatr-api  |   'sec-ch-ua-mobile': '?0',
+2|evisatr-api  |   accept: '*/*',
+2|evisatr-api  |   origin: 'https://evisatr.com.tr',
+2|evisatr-api  |   'sec-fetch-site': 'same-origin',
+2|evisatr-api  |   'sec-fetch-mode': 'cors',
+2|evisatr-api  |   'sec-fetch-dest': 'empty',
+2|evisatr-api  |   referer: 'https://evisatr.com.tr/payment-formV2?applicationNumber=TRMGL6223RKGBONI&amount=114.00&customerName=Baris+Hasan+Topal&customerEmail=hasantopal0234%40gmail.com&customerPhone=05379177071',
+2|evisatr-api  |   'accept-encoding': 'gzip, deflate, br, zstd',
+2|evisatr-api  |   'accept-language': 'tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7',
+2|evisatr-api  |   cookie: '_clck=1vjrjk0%5E2%5Eg01%5E0%5E2106; _gcl_au=1.1.1589941077.1759831423.333225485.1760119722.1760120090; _clsk=4gm0yh%5E1760120091168%5E11%5E1%5Ev.clarity.ms%2Fcollect'
+2|evisatr-api  | }
+2|evisatr-api  | 🔍 Body preview: {"amountMinor":11400,"cardNumber":"5573471234567898","cardExpiryMonth":"12","cardExpiryYear":"2025",
+2|evisatr-api  | [Paytriot] Initiating sale: {
+2|evisatr-api  |   amountMinor: 11400,
+2|evisatr-api  |   cardNumber: '557347****7898',
+2|evisatr-api  |   orderRef: 'TRMGL6223RKGBONI',
+2|evisatr-api  |   customerIP: '88.253.154.86'
+2|evisatr-api  | }
+2|evisatr-api  | [Paytriot] 🔐 REQUEST DETAILS:
+2|evisatr-api  | [Paytriot] Gateway URL: https://gateway.paytriot.co.uk/direct/
+2|evisatr-api  | [Paytriot] Customer IP: 88.253.154.86
+2|evisatr-api  | [Paytriot] Request fields (masked): {
+2|evisatr-api  |   "merchantID": "281927",
+2|evisatr-api  |   "action": "SALE",
+2|evisatr-api  |   "type": "1",
+2|evisatr-api  |   "countryCode": "826",
+2|evisatr-api  |   "currencyCode": "840",
+2|evisatr-api  |   "amount": 100,
+2|evisatr-api  |   "orderRef": "TRMGL6223RKGBONI",
+2|evisatr-api  |   "transactionUnique": "TRMGL6223RKGBONI1760120226101",
+2|evisatr-api  |   "customerIPAddress": "88.253.154.86",
+2|evisatr-api  |   "cardNumber": "****7898",
+2|evisatr-api  |   "cardExpiryDate": "1225",
+2|evisatr-api  |   "cardCVV": "***",
+2|evisatr-api  |   "customerName": "ABDULLAH AMAÇ",
+2|evisatr-api  |   "customerEmail": "hasantopal0234@gmail.com",
+2|evisatr-api  |   "customerPhone": "05379177071",
+2|evisatr-api  |   "signature": "017083089df6fc78afc22742162055f6d5fc2ffd11ed065005634b5a73e25fe66cbf9d33f7a7831d7c3f008d7d58b4429d4cbf7f3139d0215d4e4bda2a99aa88"
+2|evisatr-api  | }
+2|evisatr-api  | [Paytriot] Calculated signature: 017083089df6fc78afc22742162055f6d5fc2ffd11ed065005634b5a73e25fe66cbf9d33f7a7831d7c3f008d7d58b4429d4cbf7f3139d0215d4e4bda2a99aa88
+2|evisatr-api  | [Paytriot] 📥 RESPONSE DETAILS:
+2|evisatr-api  | [Paytriot] HTTP Status: 200 OK
+2|evisatr-api  | [Paytriot] Response headers: Object [AxiosHeaders] {
+2|evisatr-api  |   date: 'Fri, 10 Oct 2025 18:17:09 GMT',
+2|evisatr-api  |   'content-type': 'text/html; charset=UTF-8',
+2|evisatr-api  |   'transfer-encoding': 'chunked',
+2|evisatr-api  |   connection: 'keep-alive',
+2|evisatr-api  |   'x-zen-fury': '171988126c4d88b2e870636a911299d54438e2a9',
+2|evisatr-api  |   'x-robots-tag': 'noindex, nofollow',
+2|evisatr-api  |   expires: 'Fri, 10 Oct 2025 18:27:09 GMT',
+2|evisatr-api  |   'x-cache-status': 'NOTCACHED',
+2|evisatr-api  |   'cache-control': 'max-age=600',
+2|evisatr-api  |   vary: 'request-id, accept-encoding',
+2|evisatr-api  |   'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=3UC38U3iK97LQ8IBD3TQtyIRhXowda8apCmLMw6eO%2FFb5OuSjvVPL2l0Z7ssLJgDT8CcYU8D9OZ2SxH8BzfOBVqsiPOCwN%2FE8mYaX6jHkc6aPJF94Q%3D%3D"}]}',
+2|evisatr-api  |   'x-p3-cid': '13fcf1a25604905d763290bc6e0e348a7dddc182290fcb6c1f66f5a8a5869fd7ef',
+2|evisatr-api  |   server: 'cloudflare',
+2|evisatr-api  |   'x-cdn': 'Served-By-Zenedge',
+2|evisatr-api  |   'cf-cache-status': 'DYNAMIC',
+2|evisatr-api  |   nel: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}',
+2|evisatr-api  |   'cf-ray': '98c81cdf59e2b644-IST'
+2|evisatr-api  | }
+2|evisatr-api  | [Paytriot] Raw response (first 1000 chars): responseCode=65566&responseMessage=Invalid+cardnumber&responseStatus=2&merchantID=281927&merchantWebsite=https%3A%2F%2Fevisatr.com.tr%2F&merchantCategoryCode=5533&cardCVVMandatory=Y&threeDSEnabled=Y&threeDSCheckPref=authenticated%2Cattempted+authentication&riskCheckEnabled=N&avscv2CheckEnabled=Y&addressCheckPref=not+known%2Cnot+checked%2Cmatched%2Cnot+matched%2Cpartially+matched&postcodeCheckPref=not+known%2Cnot+checked%2Cmatched%2Cnot+matched%2Cpartially+matched&cv2CheckPref=matched&surchargeEnabled=N&notifyEmail=customer%40euramedglobal.com&notifyEmailRequired=Y&customerReceiptsRequired=Y&eReceiptsEnabled=N&__wafRequestID=2025-10-10T18%3A17%3A09Z%7C41a9b2958a%7C185.8.131.71%7CV5loY2dNPZ&action=SALE&amount=100&cardExpiryDate=1225&countryCode=826&currencyCode=840&customerEmail=hasantopal0234%40gmail.com&customerIPAddress=88.253.154.86&customerName=ABDULLAH+AMA%C3%87&customerPhone=05379177071&orderRef=TRMGL6223RKGBONI&transactionUnique=TRMGL6223RKGBONI1760120226101&type=1&requestID=68e9
+2|evisatr-api  | [Paytriot] Response data: {
+2|evisatr-api  |   "responseCode": "65566",
+2|evisatr-api  |   "responseMessage": "Invalid cardnumber",
+2|evisatr-api  |   "responseStatus": "2",
+2|evisatr-api  |   "merchantID": "281927",
+2|evisatr-api  |   "merchantWebsite": "https://evisatr.com.tr/",
+2|evisatr-api  |   "merchantCategoryCode": "5533",
+2|evisatr-api  |   "cardCVVMandatory": "Y",
+2|evisatr-api  |   "threeDSEnabled": "Y",
+2|evisatr-api  |   "threeDSCheckPref": "authenticated,attempted authentication",
+2|evisatr-api  |   "riskCheckEnabled": "N",
+2|evisatr-api  |   "avscv2CheckEnabled": "Y",
+2|evisatr-api  |   "addressCheckPref": "not known,not checked,matched,not matched,partially matched",
+2|evisatr-api  |   "postcodeCheckPref": "not known,not checked,matched,not matched,partially matched",
+2|evisatr-api  |   "cv2CheckPref": "matched",
+2|evisatr-api  |   "surchargeEnabled": "N",
+2|evisatr-api  |   "notifyEmail": "customer@euramedglobal.com",
+2|evisatr-api  |   "notifyEmailRequired": "Y",
+2|evisatr-api  |   "customerReceiptsRequired": "Y",
+2|evisatr-api  |   "eReceiptsEnabled": "N",
+2|evisatr-api  |   "__wafRequestID": "2025-10-10T18:17:09Z|41a9b2958a|185.8.131.71|V5loY2dNPZ",
+2|evisatr-api  |   "action": "SALE",
+2|evisatr-api  |   "amount": "100",
+2|evisatr-api  |   "cardExpiryDate": "1225",
+2|evisatr-api  |   "countryCode": "826",
+2|evisatr-api  |   "currencyCode": "840",
+2|evisatr-api  |   "customerEmail": "hasantopal0234@gmail.com",
+2|evisatr-api  |   "customerIPAddress": "88.253.154.86",
+2|evisatr-api  |   "customerName": "ABDULLAH AMAÇ",
+2|evisatr-api  |   "customerPhone": "05379177071",
+2|evisatr-api  |   "orderRef": "TRMGL6223RKGBONI",
+2|evisatr-api  |   "transactionUnique": "TRMGL6223RKGBONI1760120226101",
+2|evisatr-api  |   "type": "1",
+2|evisatr-api  |   "requestID": "68e94da522176",
+2|evisatr-api  |   "state": "finished",
+2|evisatr-api  |   "requestMerchantID": "281927",
+2|evisatr-api  |   "processMerchantID": "281927",
+2|evisatr-api  |   "paymentMethod": "card",
+2|evisatr-api  |   "cardType": "MasterCard Debit",
+2|evisatr-api  |   "cardTypeCode": "MD",
+2|evisatr-api  |   "cardScheme": "MasterCard",
+2|evisatr-api  |   "cardSchemeCode": "MC",
+2|evisatr-api  |   "cardIssuer": "Unknown",
+2|evisatr-api  |   "cardIssuerCountry": "Unknown",
+2|evisatr-api  |   "cardIssuerCountryCode": "XXX",
+2|evisatr-api  |   "cardFlags": "272564229",
+2|evisatr-api  |   "cardNumberMask": "557347******7898",
+2|evisatr-api  |   "cardNumberValid": "Y",
+2|evisatr-api  |   "currencyExponent": "2",
+2|evisatr-api  |   "xref": "25101019MV17RB09FS25GGS",
+2|evisatr-api  |   "transactionID": "429936594",
+2|evisatr-api  |   "amountRetained": "0",
+2|evisatr-api  |   "vcsResponseCode": "0",
+2|evisatr-api  |   "vcsResponseMessage": "Success - no velocity check rules applied",
+2|evisatr-api  |   "timestamp": "2025-10-10 19:17:09",
+2|evisatr-api  |   "signature": "b2defae24933178bb1e688a120fbd7a954b191c9c771f7f5cb23f2694b234dfc6b69762a5e36e555fc130abfe522bb29557b79185f0eaedd84fa1b834a9d0db8"
+2|evisatr-api  | }
+2|evisatr-api  | [Paytriot] ⚠️ Skipping signature verification (responseCode: 65566)
+2|evisatr-api  | [Paytriot] Sale result: { status: 'error', xref: undefined, orderRef: 'TRMGL6223RKGBONI' }
+2|evisatr-api  | POST /api/paytriot/sale 200 in 1695ms :: {"status":"error","code":65566,"messag…
