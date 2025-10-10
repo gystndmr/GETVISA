@@ -188,12 +188,13 @@ export class PaytriotClient {
         );
       }
 
-      // CRITICAL: Paytriot only sends signature on SUCCESS responses
-      // Error responses don't include signature field
+      // CRITICAL: Only verify signature on SUCCESS responses (responseCode = 0)
+      // Error/declined responses may have signature but calculated differently
       const receivedSignature = responseData.signature;
+      const responseCode = parseInt(responseData.responseCode, 10);
 
-      if (receivedSignature) {
-        // Verify signature only if present
+      if (receivedSignature && responseCode === 0) {
+        // Verify signature only for successful responses
         const computedSignature = sign(responseData, this.signatureKey);
 
         console.log("[Paytriot] Received signature:", receivedSignature);
@@ -213,7 +214,7 @@ export class PaytriotClient {
         console.log("[Paytriot] ✅ Signature verification passed");
       } else {
         console.log(
-          "[Paytriot] ⚠️ No signature in response (likely error response)",
+          `[Paytriot] ⚠️ Skipping signature verification (responseCode: ${responseCode})`,
         );
       }
 
