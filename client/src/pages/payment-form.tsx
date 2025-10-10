@@ -29,15 +29,18 @@ export default function PaymentForm() {
   const [isProcessing, setIsProcessing] = useState(false);
 
   useEffect(() => {
-    if (!applicationNumber || !amount) {
+    if (!applicationNumber || !amount || amount <= 0) {
+      console.error('[Payment Form] Invalid params:', { applicationNumber, amount });
       toast({
         title: "Invalid Payment Link",
         description: "Missing payment information. Redirecting...",
         variant: "destructive",
       });
-      setTimeout(() => setLocation("/insurance"), 2000);
+      setTimeout(() => setLocation("/insurance"), 3000);
+    } else {
+      console.log('[Payment Form] Valid params loaded:', { applicationNumber, amount, customerName });
     }
-  }, [applicationNumber, amount]);
+  }, [applicationNumber, amount, customerName, setLocation, toast]);
 
   const formatCardNumber = (value: string) => {
     const cleaned = value.replace(/\D/g, "");
