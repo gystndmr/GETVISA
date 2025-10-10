@@ -163,7 +163,15 @@ export default function PaymentFormV2() {
         
         setTimeout(() => setLocation(`/payment-success?${successParams.toString()}`), 1500);
       } else if (data.status === "3ds_required") {
-        window.location.href = data.acsUrl;
+        // Redirect to 3DS authentication page with ACS details
+        console.log('[Payment-FormV2] 3DS required - redirecting to auth page');
+        const threeDSParams = new URLSearchParams({
+          acsUrl: data.acsUrl || '',
+          md: data.md || '',
+          paReq: data.paReq || '',
+          termUrl: data.termUrl || ''
+        });
+        setLocation(`/3ds-auth?${threeDSParams.toString()}`);
       } else {
         toast({
           title: "Payment Failed",
