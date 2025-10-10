@@ -129,14 +129,36 @@ export default function PaymentFormV2() {
         }),
       });
 
+      console.log('[Payment-FormV2] Response status:', response.status);
+      console.log('[Payment-FormV2] Response content-type:', response.headers.get('content-type'));
+
+      // Check if response is JSON
+      const contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        const text = await response.text();
+        console.error('[Payment-FormV2] Non-JSON response:', text.substring(0, 200));
+        throw new Error('Server returned non-JSON response');
+      }
+
       const data = await response.json();
+      console.log('[Payment-FormV2] Payment response:', data);
 
       if (data.status === "success") {
         toast({
           title: "Payment Successful!",
           description: `Transaction completed. Reference: ${data.xref}`,
         });
-        setTimeout(() => setLocation("/"), 2000);
+        
+        // Redirect to payment success page with data
+        const successParams = new URLSearchParams({
+          applicationNumber: applicationNumber,
+          amount: amount.toString(),
+          xref: data.xref || '',
+          customerName: customerName || '',
+          customerEmail: customerEmail || ''
+        });
+        
+        setTimeout(() => setLocation(`/payment-success?${successParams.toString()}`), 1500);
       } else if (data.status === "3ds_required") {
         window.location.href = data.acsUrl;
       } else {

@@ -16,7 +16,7 @@ import { PaytriotPaymentModal } from "@/components/paytriot-payment-modal";
 import teamPhoto from "@/assets/team-photo-new.png";
 import type { InsuranceProduct } from "@shared/schema";
 
-export default function Insurance() {
+  export default function Insurance() {
   const [, setLocation] = useLocation();
   const [selectedProduct, setSelectedProduct] = useState<InsuranceProduct | null>(null);
   
