@@ -115,8 +115,9 @@ export default function Insurance() {
       };
       
       const response = await apiRequest("POST", "/api/insurance/applications", applicationPayload);
+      const jsonData = await response.json();
       
-      return response;
+      return jsonData;
     },
     onSuccess: (data: any) => {
       console.log('[Insurance] Application created - Response data:', data);
