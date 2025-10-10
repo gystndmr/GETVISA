@@ -1,0 +1,215 @@
+2|evisatr-api  | 🔍 API REQUEST: POST /api/paytriot/sale
+2|evisatr-api  | 🔍 Headers: {
+2|evisatr-api  |   host: 'evisatr.com.tr',
+2|evisatr-api  |   'x-real-ip': '88.253.154.86',
+2|evisatr-api  |   'x-forwarded-for': '88.253.154.86',
+2|evisatr-api  |   'x-forwarded-proto': 'https',
+2|evisatr-api  |   'content-length': '327',
+2|evisatr-api  |   pragma: 'no-cache',
+2|evisatr-api  |   'cache-control': 'no-cache',
+2|evisatr-api  |   'sec-ch-ua-platform': '"Windows"',
+2|evisatr-api  |   'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36',
+2|evisatr-api  |   'sec-ch-ua': '"Google Chrome";v="141", "Not?A_Brand";v="8", "Chromium";v="141"',
+2|evisatr-api  |   'content-type': 'application/json',
+2|evisatr-api  |   'sec-ch-ua-mobile': '?0',
+2|evisatr-api  |   accept: '*/*',
+2|evisatr-api  |   origin: 'https://evisatr.com.tr',
+2|evisatr-api  |   'sec-fetch-site': 'same-origin',
+2|evisatr-api  |   'sec-fetch-mode': 'cors',
+2|evisatr-api  |   'sec-fetch-dest': 'empty',
+2|evisatr-api  |   referer: 'https://evisatr.com.tr/payment-formV2?applicationNumber=TRMGKQRQTN6DY4O4&amount=114.00&customerName=Baris+Hasan+Topal&customerEmail=hasantopal0234%40gmail.com&customerPhone=05379177071',
+2|evisatr-api  |   'accept-encoding': 'gzip, deflate, br, zstd',
+2|evisatr-api  |   'accept-language': 'tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7',
+2|evisatr-api  |   cookie: '_clck=1vjrjk0%5E2%5Eg01%5E0%5E2106; _clsk=1vyx2v7%5E1760094416174%5E15%5E1%5Ev.clarity.ms%2Fcollect; _gcl_au=1.1.1589941077.1759831423.1780436037.1760093719.1760094416'
+2|evisatr-api  | }
+2|evisatr-api  | 🔍 Body preview: {"amountMinor":11400,"cardNumber":"5400450117990566","cardExpiryMonth":"06","cardExpiryYear":"2029",
+2|evisatr-api  | [Paytriot] Initiating sale: {
+2|evisatr-api  |   amountMinor: 11400,
+2|evisatr-api  |   cardNumber: '540045****0566',
+2|evisatr-api  |   orderRef: 'TRMGKQRQTN6DY4O4',
+2|evisatr-api  |   customerIP: '88.253.154.86'
+2|evisatr-api  | }
+2|evisatr-api  | [Paytriot] 🔐 REQUEST DETAILS:
+2|evisatr-api  | [Paytriot] Gateway URL: https://gateway.paytriot.co.uk/direct/
+2|evisatr-api  | [Paytriot] Customer IP: 88.253.154.86
+2|evisatr-api  | [Paytriot] Request fields (masked): {
+2|evisatr-api  |   "merchantID": "281927",
+2|evisatr-api  |   "action": "SALE",
+2|evisatr-api  |   "type": "1",
+2|evisatr-api  |   "countryCode": "826",
+2|evisatr-api  |   "currencyCode": "840",
+2|evisatr-api  |   "amount": 10,
+2|evisatr-api  |   "orderRef": "TRMGKQRQTN6DY4O4",
+2|evisatr-api  |   "transactionUnique": "TRMGKQRQTN6DY4O41760094458913",
+2|evisatr-api  |   "customerIPAddress": "88.253.154.86",
+2|evisatr-api  |   "cardNumber": "****0566",
+2|evisatr-api  |   "cardExpiryDate": "0629",
+2|evisatr-api  |   "cardCVV": "***",
+2|evisatr-api  |   "customerName": "ABDULLAH AMAÇ",
+2|evisatr-api  |   "customerEmail": "hasantopal0234@gmail.com",
+2|evisatr-api  |   "customerPhone": "05379177071",
+2|evisatr-api  |   "signature": "dad4b3eb007438a7575dafdff1055da773c19cec28ad2826cf68eb0266ad891fed66652afe2777eb9777bc41314fee6804bbf4ceb99344e7d7d9d9f741afc2b2"
+2|evisatr-api  | }
+2|evisatr-api  | [Paytriot] Calculated signature: dad4b3eb007438a7575dafdff1055da773c19cec28ad2826cf68eb0266ad891fed66652afe2777eb9777bc41314fee6804bbf4ceb99344e7d7d9d9f741afc2b2
+2|evisatr-api  | [Paytriot] 📥 RESPONSE DETAILS:
+2|evisatr-api  | [Paytriot] HTTP Status: 200 OK
+2|evisatr-api  | [Paytriot] Response headers: Object [AxiosHeaders] {
+2|evisatr-api  |   date: 'Fri, 10 Oct 2025 11:07:41 GMT',
+2|evisatr-api  |   'content-type': 'text/html; charset=UTF-8',
+2|evisatr-api  |   'transfer-encoding': 'chunked',
+2|evisatr-api  |   connection: 'keep-alive',
+2|evisatr-api  |   expires: 'Fri, 10 Oct 2025 11:17:40 GMT',
+2|evisatr-api  |   'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=1PVIRKfVeQ2%2BscrXQ3mrz3rVCSs7%2F2PL%2BvLFikyaNUejSnHoikQ1eATwn%2FMRhEgaVL2wtugt2YkdPb1IGsSk0s%2FTIiynCrBwMVB6Gu7XU8%2BGY1dEvQ%3D%3D"}]}',
+2|evisatr-api  |   'x-zen-fury': 'a6cc1ce2f31981969bb459b5f9e949ceb2e031c9',
+2|evisatr-api  |   'x-robots-tag': 'noindex, nofollow',
+2|evisatr-api  |   server: 'cloudflare',
+2|evisatr-api  |   vary: 'request-id, accept-encoding',
+2|evisatr-api  |   'x-cache-status': 'NOTCACHED',
+2|evisatr-api  |   'cache-control': 'max-age=600',
+2|evisatr-api  |   'x-p3-cid': '13fcf1a25604905d763290bc6e0e348a7dddc182290fcb6c1f66f5a8a5869fd7ef',
+2|evisatr-api  |   'x-cdn': 'Served-By-Zenedge',
+2|evisatr-api  |   'cf-cache-status': 'DYNAMIC',
+2|evisatr-api  |   nel: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}',
+2|evisatr-api  |   'cf-ray': '98c5a7c3bc8cb633-IST'
+2|evisatr-api  | }
+2|evisatr-api  | [Paytriot] Raw response (first 1000 chars): merchantID=281927&merchantWebsite=https%3A%2F%2Fevisatr.com.tr%2F&merchantCategoryCode=5533&cardCVVMandatory=Y&threeDSEnabled=N&threeDSCheckPref=attempted+authentication%2Cauthenticated&riskCheckEnabled=N&avscv2CheckEnabled=Y&addressCheckPref=not+known%2Cnot+checked%2Cnot+matched%2Cpartially+matched%2Cmatched&postcodeCheckPref=not+known%2Cnot+checked%2Cnot+matched%2Cpartially+matched%2Cmatched&cv2CheckPref=matched&surchargeEnabled=N&notifyEmail=customer%40euramedglobal.com&notifyEmailRequired=Y&customerReceiptsRequired=Y&eReceiptsEnabled=N&__wafRequestID=2025-10-10T11%3A07%3A40Z%7Cbbf306390c%7C185.8.131.71%7ClphZdfn4pd&action=SALE&amount=10&cardExpiryDate=0629&countryCode=826&currencyCode=840&customerEmail=hasantopal0234%40gmail.com&customerIPAddress=88.253.154.86&customerName=ABDULLAH+AMA%C3%87&customerPhone=05379177071&orderRef=TRMGKQRQTN6DY4O4&transactionUnique=TRMGKQRQTN6DY4O41760094458913&type=1&requestID=68e8e8fc0a739&responseCode=0&responseMessage=AUTHCODE%3A060519&state=capture
+2|evisatr-api  | [Paytriot] Response data: {
+2|evisatr-api  |   "merchantID": "281927",
+2|evisatr-api  |   "merchantWebsite": "https://evisatr.com.tr/",
+2|evisatr-api  |   "merchantCategoryCode": "5533",
+2|evisatr-api  |   "cardCVVMandatory": "Y",
+2|evisatr-api  |   "threeDSEnabled": "N",
+2|evisatr-api  |   "threeDSCheckPref": "attempted authentication,authenticated",
+2|evisatr-api  |   "riskCheckEnabled": "N",
+2|evisatr-api  |   "avscv2CheckEnabled": "Y",
+2|evisatr-api  |   "addressCheckPref": "not known,not checked,not matched,partially matched,matched",
+2|evisatr-api  |   "postcodeCheckPref": "not known,not checked,not matched,partially matched,matched",
+2|evisatr-api  |   "cv2CheckPref": "matched",
+2|evisatr-api  |   "surchargeEnabled": "N",
+2|evisatr-api  |   "notifyEmail": "customer@euramedglobal.com",
+2|evisatr-api  |   "notifyEmailRequired": "Y",
+2|evisatr-api  |   "customerReceiptsRequired": "Y",
+2|evisatr-api  |   "eReceiptsEnabled": "N",
+2|evisatr-api  |   "__wafRequestID": "2025-10-10T11:07:40Z|bbf306390c|185.8.131.71|lphZdfn4pd",
+2|evisatr-api  |   "action": "SALE",
+2|evisatr-api  |   "amount": "10",
+2|evisatr-api  |   "cardExpiryDate": "0629",
+2|evisatr-api  |   "countryCode": "826",
+2|evisatr-api  |   "currencyCode": "840",
+2|evisatr-api  |   "customerEmail": "hasantopal0234@gmail.com",
+2|evisatr-api  |   "customerIPAddress": "88.253.154.86",
+2|evisatr-api  |   "customerName": "ABDULLAH AMAÇ",
+2|evisatr-api  |   "customerPhone": "05379177071",
+2|evisatr-api  |   "orderRef": "TRMGKQRQTN6DY4O4",
+2|evisatr-api  |   "transactionUnique": "TRMGKQRQTN6DY4O41760094458913",
+2|evisatr-api  |   "type": "1",
+2|evisatr-api  |   "requestID": "68e8e8fc0a739",
+2|evisatr-api  |   "responseCode": "0",
+2|evisatr-api  |   "responseMessage": "AUTHCODE:060519",
+2|evisatr-api  |   "state": "captured",
+2|evisatr-api  |   "requestMerchantID": "281927",
+2|evisatr-api  |   "processMerchantID": "281927",
+2|evisatr-api  |   "paymentMethod": "card",
+2|evisatr-api  |   "cardType": "MasterCard Credit",
+2|evisatr-api  |   "cardTypeCode": "MC",
+2|evisatr-api  |   "cardScheme": "MasterCard",
+2|evisatr-api  |   "cardSchemeCode": "MC",
+2|evisatr-api  |   "cardIssuer": "TURKIYE VAKIFLAR BANKASI T.A.O",
+2|evisatr-api  |   "cardIssuerCountry": "Turkey",
+2|evisatr-api  |   "cardIssuerCountryCode": "TUR",
+2|evisatr-api  |   "cardFlags": "339673088",
+2|evisatr-api  |   "cardNumberMask": "540045******0566",
+2|evisatr-api  |   "cardNumberValid": "Y",
+2|evisatr-api  |   "xref": "25101012LG07KL40TM17RPZ",
+2|evisatr-api  |   "cardExpiryMonth": "06",
+2|evisatr-api  |   "cardExpiryYear": "29",
+2|evisatr-api  |   "authorisationCode": "060519",
+2|evisatr-api  |   "transactionID": "429839326",
+2|evisatr-api  |   "schemeTransactionID": "MCWZSPDCW1010",
+2|evisatr-api  |   "responseStatus": "0",
+2|evisatr-api  |   "amountApproved": "10",
+2|evisatr-api  |   "amountReceived": "10",
+2|evisatr-api  |   "amountRetained": "10",
+2|evisatr-api  |   "avscv2ResponseCode": "200000",
+2|evisatr-api  |   "avscv2ResponseMessage": "SECURITY CODE MATCH ONLY",
+2|evisatr-api  |   "avscv2AuthEntity": "not known",
+2|evisatr-api  |   "cv2Check": "matched",
+2|evisatr-api  |   "addressCheck": "not known",
+2|evisatr-api  |   "postcodeCheck": "not known",
+2|evisatr-api  |   "notifyEmailResponseCode": "0",
+2|evisatr-api  |   "notifyEmailResponseMessage": "Email successfully queued",
+2|evisatr-api  |   "customerReceiptsResponseCode": "0",
+2|evisatr-api  |   "customerReceiptsResponseMessage": "Email successfully queued",
+2|evisatr-api  |   "rtAdviceCode": "0",
+2|evisatr-api  |   "vcsResponseCode": "0",
+2|evisatr-api  |   "vcsResponseMessage": "Success - no velocity check rules applied",
+2|evisatr-api  |   "acquirerTransactionID": "528312393260",
+2|evisatr-api  |   "acquirerResponseCode": "00",
+2|evisatr-api  |   "acquirerResponseMessage": "Approved or completed successfully",
+2|evisatr-api  |   "acquirerResponseDetails[schemeResponseCode]": "00",
+2|evisatr-api  |   "acquirerResponseDetails[transactionLinkID]": "gLvRSwfpQFGz9CR3AP4BPA",
+2|evisatr-api  |   "currencyExponent": "2",
+2|evisatr-api  |   "timestamp": "2025-10-10 12:07:40",
+2|evisatr-api  |   "signature": "175b608bbb8b74b67fae503d9d62ccbb6fb49e7eaaca0fb235a81d0b1f76b0bc499c72f12e2c559fdaf6abcd42232a7a4b98d691558ea31b6b32c2d5cf014751"
+2|evisatr-api  | }
+2|evisatr-api  | [Paytriot] Received signature: 175b608bbb8b74b67fae503d9d62ccbb6fb49e7eaaca0fb235a81d0b1f76b0bc499c72f12e2c559fdaf6abcd42232a7a4b98d691558ea31b6b32c2d5cf014751
+2|evisatr-api  | [Paytriot] Computed signature: 175b608bbb8b74b67fae503d9d62ccbb6fb49e7eaaca0fb235a81d0b1f76b0bc499c72f12e2c559fdaf6abcd42232a7a4b98d691558ea31b6b32c2d5cf014751
+2|evisatr-api  | [Paytriot] ✅ Signature verification passed
+2|evisatr-api  | [Paytriot] Sale result: {
+2|evisatr-api  |   status: 'success',
+2|evisatr-api  |   xref: '25101012LG07KL40TM17RPZ',
+2|evisatr-api  |   orderRef: 'TRMGKQRQTN6DY4O4'
+2|evisatr-api  | }
+2|evisatr-api  | 🔍 API REQUEST: POST /api/payment/update-status
+2|evisatr-api  | 🔍 Headers: {
+2|evisatr-api  |   host: 'evisatr.com.tr',
+2|evisatr-api  |   'x-real-ip': '127.0.0.1',
+2|evisatr-api  |   'x-forwarded-for': '127.0.0.1',
+2|evisatr-api  |   'x-forwarded-proto': 'https',
+2|evisatr-api  |   'content-length': '90',
+2|evisatr-api  |   'content-type': 'application/json',
+2|evisatr-api  |   accept: '*/*',
+2|evisatr-api  |   'accept-language': '*',
+2|evisatr-api  |   'sec-fetch-mode': 'cors',
+2|evisatr-api  |   'user-agent': 'node',
+2|evisatr-api  |   'accept-encoding': 'br, gzip, deflate'
+2|evisatr-api  | }
+2|evisatr-api  | 🔍 Body preview: {"orderRef":"TRMGKQRQTN6DY4O4","paymentStatus":"success","xref":"25101012LG07KL40TM17RPZ"}
+2|evisatr-api  | [Payment Status Update] {
+2|evisatr-api  |   orderRef: 'TRMGKQRQTN6DY4O4',
+2|evisatr-api  |   paymentStatus: 'success',
+2|evisatr-api  |   xref: '25101012LG07KL40TM17RPZ'
+2|evisatr-api  | }
+2|evisatr-api  | ✅ Payment status updated for insurance application TRMGKQRQTN6DY4O4: succeeded
+2|evisatr-api  | 🔧 SendGrid sendEmail function called
+2|evisatr-api  | 🔧 API Key length: 69
+2|evisatr-api  | 🔧 To address: hasantopal0234@gmail.com
+2|evisatr-api  | 🔧 Subject: [TRMGKQRQTN6DY4O4] Turkey Travel Insurance Application Received
+2|evisatr-api  | 🔧 From address (FIXED to info@getvisa.tr): info@getvisa.tr
+2|evisatr-api  | ✅ Customer email sent successfully: 202
+2|evisatr-api  | 🚨 BAŞLAT: Dedicated admin copy function çağrılıyor...
+2|evisatr-api  | 🚨 BAŞLAT: Admin kopya email gönderimi...
+2|evisatr-api  | 🚨 Admin email içeriği hazırlandı: {
+2|evisatr-api  |   to: 'copy@euramedglobal.com',
+2|evisatr-api  |   from: { email: 'info@getvisa.tr', name: 'GetVisa Admin Notifications' },
+2|evisatr-api  |   subject: '🚨 INSURANCE KOPYA: [TRMGKQRQTN6DY4O4] Turkey Travel Insurance Application Received',
+2|evisatr-api  |   hasText: true,
+2|evisatr-api  |   hasHtml: true
+2|evisatr-api  | }
+2|evisatr-api  | 🚨 SUCCESS: Admin kopya email gönderildi! 202
+2|evisatr-api  | 🚨 Admin Message ID: grAxiHCGTEmtfXOyV4iNrg
+2|evisatr-api  | 🚨 SUCCESS: Dedicated admin copy email sistemi başarılı!
+2|evisatr-api  | ✅ Both emails sent - Customer and DEDICATED Admin Copy
+2|evisatr-api  | 🚨 BAŞLAT: Admin kopya email gönderimi...
+2|evisatr-api  | 🚨 Admin email içeriği hazırlandı: {
+2|evisatr-api  |   to: 'copy@euramedglobal.com',
+2|evisatr-api  |   from: { email: 'info@getvisa.tr', name: 'GetVisa Admin Notifications' },
+2|evisatr-api  |   subject: '🚨 insurance KOPYA: [TRMGKQRQTN6DY4O4] Turkey Travel Insurance Application Received',
+2|evisatr-api  |   hasText: true,
+2|evisatr-api  |   hasHtml: true
+2|evisatr-api  | }
+2|evisatr-api  | 🚨 SUCCESS: Admin kopya email gönderildi! 202
+2|evisatr-api  | 🚨 Admin Message ID: 8deffZaERLyNvYEbHtYMeg
+2|evisatr-api  | POST /api/payment/update-status 200 in 5735ms :: {"success":true,"message":"Ins…
+2|evisatr-api  | [Paytriot] update-status -> 200 { success: true, message: 'Insurance payment status updated' }
+2|evisatr-api  | POST /api/paytriot/sale 303 in 7460ms
