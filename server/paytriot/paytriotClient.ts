@@ -260,10 +260,101 @@ export class PaytriotClient {
       };
     }
 
+    // Get user-friendly error message
+    const errorMessage = this.getUserFriendlyError(responseData);
+
     return {
       status: "error",
       code: responseCode,
-      message: responseData.responseMessage || "Payment failed",
+      message: errorMessage,
     };
+  }
+
+  private getUserFriendlyError(responseData: Record<string, string>): string {
+    const responseCode = parseInt(responseData.responseCode, 10);
+    const acquirerCode = responseData.acquirerResponseCode;
+    const acquirerMessage = responseData.acquirerResponseMessage || "";
+
+    // Paytriot Gateway Error Codes (65536-66559)
+    const payriotErrors: Record<number, string> = {
+      65539: "Invalid merchant credentials",
+      65541: "Transaction not allowed in current state",
+      65542: "Card details mismatch - please try again",
+      65544: "Invalid payment information",
+      65545: "Merchant account suspended - contact support",
+      65546: "Currency not supported",
+      65548: "System error - please try again",
+      65554: "Duplicate transaction detected",
+      65561: "Card type not supported",
+      65566: "Test card used on live system",
+      65567: "Card issuing country not supported",
+    };
+
+    // ISO 8583 Standard Acquirer Response Codes (0-99)
+    const acquirerErrors: Record<string, string> = {
+      "01": "Please contact your bank for authorization",
+      "02": "Please contact your bank for authorization",
+      "04": "Card declined - please use another card",
+      "05": "Card declined by bank - please use another card",
+      "12": "Invalid transaction - please check card details",
+      "13": "Invalid amount - please check payment amount",
+      "14": "Invalid card number - please check your card",
+      "15": "Invalid card issuer",
+      "25": "Cannot process at this time - please try again later",
+      "30": "Format error - please try again",
+      "41": "Lost card - please contact your bank",
+      "43": "Stolen card - please contact your bank",
+      "51": "Insufficient funds - please check your balance",
+      "54": "Card expired - please use a valid card",
+      "55": "Incorrect PIN - please try again",
+      "57": "Transaction not permitted for this card",
+      "58": "Transaction not permitted - contact your bank",
+      "61": "Exceeds withdrawal limit",
+      "62": "Restricted card - contact your bank",
+      "65": "Exceeds transaction limit",
+      "75": "PIN entry attempts exceeded",
+      "76": "Invalid account",
+      "78": "Card not activated",
+      "79": "Invalid card lifecycle state",
+      "82": "Incorrect CVV - please check security code",
+      "83": "Cannot verify PIN",
+      "85": "Card OK but transaction declined",
+      "91": "Bank system unavailable - please try again",
+      "92": "Unable to route transaction",
+      "93": "Transaction violation",
+      "94": "Duplicate transaction",
+      "96": "System error - please try again later",
+    };
+
+    // Check Paytriot gateway errors first
+    if (payriotErrors[responseCode]) {
+      return payriotErrors[responseCode];
+    }
+
+    // Check acquirer errors (bank-specific)
+    if (acquirerCode && acquirerErrors[acquirerCode]) {
+      return acquirerErrors[acquirerCode];
+    }
+
+    // Standard Paytriot codes (1-99)
+    if (responseCode === 2) {
+      return "Please contact your bank for authorization";
+    }
+    if (responseCode === 4) {
+      return "Card declined - please use another card";
+    }
+    if (responseCode === 5) {
+      return "Card declined by bank - please use another card";
+    }
+    if (responseCode === 30) {
+      return acquirerMessage || "Payment failed - please try again";
+    }
+
+    // Fallback: Use response message or generic error
+    return (
+      responseData.responseMessage ||
+      acquirerMessage ||
+      "Payment failed - please check your card details and try again"
+    );
   }
 }
