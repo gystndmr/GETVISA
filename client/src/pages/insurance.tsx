@@ -119,20 +119,31 @@ export default function Insurance() {
       return response;
     },
     onSuccess: (data: any) => {
-      // Redirect to payment-form page with application data
-      const params = new URLSearchParams({
+      console.log('[Insurance] Application created - Response data:', data);
+      console.log('[Insurance] Field check:', {
         applicationNumber: data.applicationNumber,
-        amount: data.totalAmount,
-        customerName: `${data.firstName} ${data.lastName}`,
-        customerEmail: data.email,
-        customerPhone: data.phone
+        totalAmount: data.totalAmount,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        phone: data.phone
       });
       
+      // Redirect to payment-form page with application data
+      const params = new URLSearchParams({
+        applicationNumber: data.applicationNumber || 'UNKNOWN',
+        amount: data.totalAmount || '0',
+        customerName: `${data.firstName || ''} ${data.lastName || ''}`.trim() || 'Unknown',
+        customerEmail: data.email || '',
+        customerPhone: data.phone || ''
+      });
+      
+      console.log('[Insurance] Redirect URL:', `/payment-form?${params.toString()}`);
       setLocation(`/payment-form?${params.toString()}`);
       
       toast({
         title: "Application Submitted!",
-        description: `Application ${data.applicationNumber} created. Redirecting to payment...`,
+        description: `Application ${data.applicationNumber || 'UNKNOWN'} created. Redirecting to payment...`,
       });
     },
     onError: (error) => {
