@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Header } from "@/components/header";
@@ -11,11 +12,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Shield, CheckCircle, Calendar, MapPin, Star, Crown } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { PaytriotPaymentModal } from "@/components/payment-form";
 import teamPhoto from "@/assets/team-photo-new.png";
 import type { InsuranceProduct } from "@shared/schema";
 
 export default function Insurance() {
+  const [, setLocation] = useLocation();
   const [selectedProduct, setSelectedProduct] = useState<InsuranceProduct | null>(null);
   
   // Get country from URL parameters
@@ -37,9 +38,6 @@ export default function Insurance() {
   const [parentIdPhotos, setParentIdPhotos] = useState<File[]>([]);
   const [motherIdPhotos, setMotherIdPhotos] = useState<File[]>([]);
   const [fatherIdPhotos, setFatherIdPhotos] = useState<File[]>([]);
-  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-  const [currentApplication, setCurrentApplication] = useState<any>(null);
-  const [pendingPaymentData, setPendingPaymentData] = useState<any>(null);
   const { toast } = useToast();
 
   const { data: products = [], isLoading } = useQuery({
@@ -121,12 +119,20 @@ export default function Insurance() {
       return response;
     },
     onSuccess: (data: any) => {
-      setCurrentApplication(data);
-      setPendingPaymentData(data); // Store for immediate use in modal
-      setIsPaymentModalOpen(true);
+      // Redirect to payment-form page with application data
+      const params = new URLSearchParams({
+        applicationNumber: data.applicationNumber,
+        amount: data.totalAmount,
+        customerName: `${data.firstName} ${data.lastName}`,
+        customerEmail: data.email,
+        customerPhone: data.phone
+      });
+      
+      setLocation(`/payment-form?${params.toString()}`);
+      
       toast({
         title: "Application Submitted!",
-        description: `Application ${data.applicationNumber} created. Please complete payment.`,
+        description: `Application ${data.applicationNumber} created. Redirecting to payment...`,
       });
     },
     onError: (error) => {
@@ -981,38 +987,6 @@ export default function Insurance() {
       </main>
 
       <Footer />
-      
-      {/* Paytriot Payment Modal */}
-      {pendingPaymentData && (
-        <PaytriotPaymentModal
-          isOpen={isPaymentModalOpen}
-          onClose={() => {
-            setIsPaymentModalOpen(false);
-            setPendingPaymentData(null);
-          }}
-          applicationNumber={pendingPaymentData.applicationNumber}
-          amount={parseFloat(pendingPaymentData.totalAmount || selectedProduct?.price || "0")}
-          customerName={`${applicationData.firstName} ${applicationData.lastName}`}
-          customerEmail={applicationData.email}
-          customerPhone={applicationData.phone}
-          onSuccess={(xref) => {
-            setIsPaymentModalOpen(false);
-            setPendingPaymentData(null);
-            toast({
-              title: "Payment Successful!",
-              description: `Your payment has been processed. Transaction ID: ${xref}`,
-            });
-            window.location.href = "/";
-          }}
-          onError={(error) => {
-            toast({
-              title: "Payment Failed",
-              description: error,
-              variant: "destructive",
-            });
-          }}
-        />
-      )}
     </div>
   );
 }
