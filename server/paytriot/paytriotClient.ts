@@ -43,9 +43,10 @@ export class PaytriotClient {
   private countryCode: string;
   private currencyCode: string;
   private timeout: number;
+  private termUrl: string;
 
   constructor() {
-    // Direct Paytriot gateway - test if IP whitelist is needed
+    // Direct Paytriot gateway
     this.gatewayUrl = "https://gateway.paytriot.co.uk/direct";
     this.merchantId = "281927";
     this.signatureKey = "TempKey123Paytriot";
@@ -53,7 +54,14 @@ export class PaytriotClient {
     this.currencyCode = "840";
     this.timeout = 30000;
     
-    console.log('[Paytriot] Direct gateway test - no proxy');
+    // 3DS callback URL - where ACS will redirect after authentication
+    const baseUrl = process.env.REPLIT_DOMAINS 
+      ? `https://${process.env.REPLIT_DOMAINS.split(',')[0]}`
+      : 'http://localhost:5000';
+    this.termUrl = `${baseUrl}/api/paytriot/3ds-callback`;
+    
+    console.log('[Paytriot] Gateway initialized');
+    console.log('[Paytriot] 3DS TermUrl:', this.termUrl);
   }
 
   async sale(payload: PaytriotSalePayload): Promise<PaytriotResponse> {
@@ -248,7 +256,7 @@ export class PaytriotClient {
         acsUrl: responseData.threeDSACSURL,
         md: responseData.threeDSMD,
         paReq: responseData.threeDSPaReq,
-        termUrl: process.env.RETURN_URL,
+        termUrl: this.termUrl,
       };
     }
 
