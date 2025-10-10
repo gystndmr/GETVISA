@@ -10,6 +10,7 @@ import Application from "@/pages/application";
 import Insurance from "@/pages/insurance";
 import PaymentForm from "@/pages/payment-form";
 import PaymentFormV2 from "@/pages/payment-formV2";
+import ThreeDSAuth from "@/pages/3ds-auth";
 import Status from "@/pages/status";
 import Admin from "@/pages/admin";
 import ChatAdmin from "@/pages/chat-admin";
@@ -38,6 +39,7 @@ function Router() {
       <Route path="/insurance" component={Insurance} />
       <Route path="/payment-form" component={PaymentForm} />
       <Route path="/payment-formV2" component={PaymentFormV2} />
+      <Route path="/3ds-auth" component={ThreeDSAuth} />
       <Route path="/status" component={Status} />
       <Route path="/admin" component={Admin} />
       <Route path="/chat-admin" component={ChatAdmin} />
