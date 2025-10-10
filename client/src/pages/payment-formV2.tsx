@@ -16,8 +16,9 @@ export default function PaymentFormV2() {
   
   // Get payment data from URL params
   const urlParams = new URLSearchParams(window.location.search);
-  const applicationNumber = urlParams.get('applicationNumber') || '';
+  const orderRef = urlParams.get('orderRef') || urlParams.get('applicationNumber') || '';
   const amount = parseFloat(urlParams.get('amount') || '0');
+  const paymentType = urlParams.get('type') || 'insurance'; // visa or insurance
   const customerName = urlParams.get('customerName') || '';
   const customerEmail = urlParams.get('customerEmail') || '';
   const customerPhone = urlParams.get('customerPhone') || '';
@@ -31,19 +32,19 @@ export default function PaymentFormV2() {
   const [isCardFlipped, setIsCardFlipped] = useState(false);
 
   useEffect(() => {
-    if (!applicationNumber || !amount || amount <= 0) {
-      console.error('[Payment FormV2] Invalid params:', { applicationNumber, amount });
+    if (!orderRef || !amount || amount <= 0) {
+      console.error('[Payment FormV2] Invalid params:', { orderRef, amount, paymentType });
       toast({
         title: "Invalid Payment Link",
         description: "Missing payment information. Redirecting...",
         variant: "destructive",
       });
-      setTimeout(() => setLocation("/insurance"), 3000);
+      setTimeout(() => setLocation(paymentType === 'visa' ? "/" : "/insurance"), 3000);
     } else {
-      console.log('[Payment FormV2] Valid params loaded:', { applicationNumber, amount, customerName });
+      console.log('[Payment FormV2] Valid params loaded:', { orderRef, amount, paymentType, customerName });
       setCardHolderName(customerName);
     }
-  }, [applicationNumber, amount, customerName, setLocation, toast]);
+  }, [orderRef, amount, paymentType, customerName, setLocation, toast]);
 
   const formatCardNumber = (value: string) => {
     const cleaned = value.replace(/\D/g, "");
@@ -118,9 +119,9 @@ export default function PaymentFormV2() {
           cardExpiryMonth: expiryMonth,
           cardExpiryYear: expiryYear,
           cardCVV: cvv,
-          orderRef: applicationNumber || `TMP-${Date.now()}`,
-          transactionUnique: applicationNumber
-            ? `${applicationNumber}-${Date.now()}`
+          orderRef: orderRef || `TMP-${Date.now()}`,
+          transactionUnique: orderRef
+            ? `${orderRef}-${Date.now()}`
             : `TXN-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
           customerName: cardHolderName || customerName || "",
           customerEmail: customerEmail || "",
@@ -151,11 +152,10 @@ export default function PaymentFormV2() {
         
         // Redirect to payment success page with data
         const successParams = new URLSearchParams({
-          applicationNumber: applicationNumber,
+          orderRef: orderRef,
           amount: amount.toString(),
           xref: data.xref || '',
-          customerName: customerName || '',
-          customerEmail: customerEmail || ''
+          type: paymentType
         });
         
         setTimeout(() => setLocation(`/payment-success?${successParams.toString()}`), 1500);
@@ -196,12 +196,12 @@ export default function PaymentFormV2() {
       <main className="flex-1 container mx-auto px-4 py-8">
         <Button
           variant="ghost"
-          onClick={() => setLocation("/insurance")}
+          onClick={() => setLocation(paymentType === 'visa' ? "/" : "/insurance")}
           className="mb-6 hover:bg-white/50"
           data-testid="button-back"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Insurance
+          Back to {paymentType === 'visa' ? 'Application' : 'Insurance'}
         </Button>
 
         <div className="grid lg:grid-cols-5 gap-8 max-w-7xl mx-auto">
@@ -209,13 +209,15 @@ export default function PaymentFormV2() {
           <div className="lg:col-span-2 space-y-4">
             <Card className="bg-white shadow-lg border-0">
               <CardContent className="p-6 space-y-6">
-                {/* Application Number */}
+                {/* Order Reference */}
                 <div className="flex items-start gap-3 p-4 bg-amber-50 rounded-lg border border-amber-200">
                   <Receipt className="w-5 h-5 text-amber-600 mt-0.5" />
                   <div className="flex-1">
-                    <p className="text-xs text-amber-700 font-medium mb-1">Application Number:</p>
-                    <p className="text-sm font-bold text-amber-900" data-testid="text-application-number">
-                      {applicationNumber || 'N/A'}
+                    <p className="text-xs text-amber-700 font-medium mb-1">
+                      {paymentType === 'visa' ? 'Application Number:' : 'Order Reference:'}
+                    </p>
+                    <p className="text-sm font-bold text-amber-900" data-testid="text-order-ref">
+                      {orderRef || 'N/A'}
                     </p>
                   </div>
                 </div>
