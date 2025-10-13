@@ -195,7 +195,7 @@ export default function HomeConsulting() {
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>info@digistudio.com.tr</li>
                 <li>+90 (212) 555-0178</li>
-                <li>İstanbul, Türkiye</li>
+                <li>Levent, İstanbul</li>
               </ul>
             </div>
           </div>
