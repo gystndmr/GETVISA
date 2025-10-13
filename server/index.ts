@@ -101,7 +101,11 @@ app.use((req, res, next) => {
       reusePort: true,
     },
     () => {
-      log(`serving on port ${port}`);
+      if (log) {
+        log(`serving on port ${port}`);
+      } else {
+        console.log(`[express] serving on port ${port}`);
+      }
     },
   );
 
