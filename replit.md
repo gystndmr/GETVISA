@@ -61,13 +61,15 @@ The system is built using a React 18 frontend with TypeScript, Wouter for routin
   - **Contact**: info@digistudio.com.tr, +90 (212) 555-0178, Levent, İstanbul
   - **Reversion**: Uncomment visa routes in App.tsx to restore e-visa site
   - **Status**: All visa content removed, 404 pages updated with consulting branding
-- **PRODUCTION BUILD FIX**: ✅ COMPLETED - Fixed "log2 is not a function" deployment error
-  - **Root Cause**: `log` variable undefined in production mode but called at server startup
-  - **Error**: dist/index.js line 3200: TypeError - log2 (minified name) is not a function
-  - **Solution**: Added conditional check before calling log function in server/index.ts
-  - **Code Fix**: `if (log) { log(...) } else { console.log(...) }` pattern applied
-  - **Result**: Production build now starts successfully without errors
-  - **Files Changed**: server/index.ts line 107-111
+- **PRODUCTION DEPLOYMENT FIX**: ✅ COMPLETED - Fixed "Cannot GET /" error on production
+  - **Root Cause #1**: `log` variable undefined in production mode causing "log2 is not a function"
+  - **Root Cause #2**: Static file serving missing in production - `serveStatic` was undefined
+  - **Solution #1**: Added conditional checks for log function in server/index.ts (line 107-111)
+  - **Solution #2**: Implemented proper static file serving for production mode (line 91-99)
+  - **Code Fix**: Production now uses express.static() to serve dist/public files
+  - **SPA Routing**: Added catch-all handler to serve index.html for client-side routing
+  - **Result**: Production build now serves frontend correctly and starts without errors
+  - **Files Changed**: server/index.ts (lines 91-99, 107-111)
 
 ### Previous Fixes (August 16, 2025)
 - **VISA FORM CRITICAL BUG FIX**: ✅ COMPLETED - Fixed customer inability to reach payment step

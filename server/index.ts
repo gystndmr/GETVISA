@@ -85,9 +85,15 @@ app.use((req, res, next) => {
       await setupVite(app, server);
     }
   } else {
-    if (serveStatic) {
-      serveStatic(app);
-    }
+    // Production: serve static files from dist/public
+    const path = await import("path");
+    const distPath = path.resolve(import.meta.dirname, "..", "dist", "public");
+    app.use(express.static(distPath));
+    
+    // Catch-all handler for SPA routing
+    app.use("*", (_req, res) => {
+      res.sendFile(path.resolve(distPath, "index.html"));
+    });
   }
 
   // ALWAYS serve the app on port 5000
