@@ -53,7 +53,23 @@ The system is built using a React 18 frontend with TypeScript, Wouter for routin
 - **Site Mode Switching**: Supports quick switching between the e-visa application site and a consulting/advertising site.
 - **Date Input**: Uses manual dropdowns for date selections for improved user control.
 
-### Recent Fixes (August 16, 2025)
+### Recent Fixes (October 13, 2025)
+- **TEMPORARY SITE CONVERSION**: ✅ COMPLETED - Site converted to web agency consulting theme
+  - **Change**: All visa routes disabled, home-consulting.tsx now serves as homepage
+  - **Branding**: DigiStudio web agency with purple/blue gradient design
+  - **Services**: Web Design, Mobile Apps, Custom Software development
+  - **Contact**: info@digistudio.com.tr, +90 (212) 555-0178, Levent, İstanbul
+  - **Reversion**: Uncomment visa routes in App.tsx to restore e-visa site
+  - **Status**: All visa content removed, 404 pages updated with consulting branding
+- **PRODUCTION BUILD FIX**: ✅ COMPLETED - Fixed "log2 is not a function" deployment error
+  - **Root Cause**: `log` variable undefined in production mode but called at server startup
+  - **Error**: dist/index.js line 3200: TypeError - log2 (minified name) is not a function
+  - **Solution**: Added conditional check before calling log function in server/index.ts
+  - **Code Fix**: `if (log) { log(...) } else { console.log(...) }` pattern applied
+  - **Result**: Production build now starts successfully without errors
+  - **Files Changed**: server/index.ts line 107-111
+
+### Previous Fixes (August 16, 2025)
 - **VISA FORM CRITICAL BUG FIX**: ✅ COMPLETED - Fixed customer inability to reach payment step
   - **Root Cause**: GPay OrderRef collision - "The order ref has already been taken" error
   - **Solution**: Enhanced OrderRef generation with VIS prefix, nanosecond timestamp, and uppercase random string

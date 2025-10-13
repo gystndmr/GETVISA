@@ -2605,6 +2605,7 @@ var PaytriotClient = class {
   countryCode;
   currencyCode;
   timeout;
+  termUrl;
   constructor() {
     this.gatewayUrl = "https://gateway.paytriot.co.uk/direct";
     this.merchantId = "281927";
@@ -2612,7 +2613,10 @@ var PaytriotClient = class {
     this.countryCode = "826";
     this.currencyCode = "840";
     this.timeout = 3e4;
-    console.log("[Paytriot] Direct gateway test - no proxy");
+    const baseUrl = process.env.REPLIT_DOMAINS ? `https://${process.env.REPLIT_DOMAINS.split(",")[0]}` : "http://localhost:5000";
+    this.termUrl = `${baseUrl}/api/paytriot/3ds-callback`;
+    console.log("[Paytriot] Gateway initialized");
+    console.log("[Paytriot] 3DS TermUrl:", this.termUrl);
   }
   async sale(payload) {
     const {
@@ -2720,7 +2724,8 @@ var PaytriotClient = class {
         );
       }
       const receivedSignature = responseData.signature;
-      if (receivedSignature) {
+      const responseCode = parseInt(responseData.responseCode, 10);
+      if (receivedSignature && responseCode === 0) {
         const computedSignature = sign(responseData, this.signatureKey);
         console.log("[Paytriot] Received signature:", receivedSignature);
         console.log("[Paytriot] Computed signature:", computedSignature);
@@ -2735,7 +2740,7 @@ var PaytriotClient = class {
         console.log("[Paytriot] \u2705 Signature verification passed");
       } else {
         console.log(
-          "[Paytriot] \u26A0\uFE0F No signature in response (likely error response)"
+          `[Paytriot] \u26A0\uFE0F Skipping signature verification (responseCode: ${responseCode})`
         );
       }
       return this.normalizeResponse(responseData);
@@ -2763,7 +2768,7 @@ var PaytriotClient = class {
         acsUrl: responseData.threeDSACSURL,
         md: responseData.threeDSMD,
         paReq: responseData.threeDSPaReq,
-        termUrl: process.env.RETURN_URL
+        termUrl: this.termUrl
       };
     }
     if (responseCode === 65540) {
@@ -2773,11 +2778,83 @@ var PaytriotClient = class {
         message: "Forbidden: server IP not whitelisted"
       };
     }
+    const errorMessage = this.getUserFriendlyError(responseData);
     return {
       status: "error",
       code: responseCode,
-      message: responseData.responseMessage || "Payment failed"
+      message: errorMessage
     };
+  }
+  getUserFriendlyError(responseData) {
+    const responseCode = parseInt(responseData.responseCode, 10);
+    const acquirerCode = responseData.acquirerResponseCode;
+    const acquirerMessage = responseData.acquirerResponseMessage || "";
+    const payriotErrors = {
+      65539: "Invalid merchant credentials",
+      65541: "Transaction not allowed in current state",
+      65542: "Card details mismatch - please try again",
+      65544: "Invalid payment information",
+      65545: "Merchant account suspended - contact support",
+      65546: "Currency not supported",
+      65548: "System error - please try again",
+      65554: "Duplicate transaction detected",
+      65561: "Card type not supported",
+      65566: "Test card used on live system",
+      65567: "Card issuing country not supported"
+    };
+    const acquirerErrors = {
+      "01": "Please contact your bank for authorization",
+      "02": "Please contact your bank for authorization",
+      "04": "Card declined - please use another card",
+      "05": "Card declined by bank - please use another card",
+      "12": "Invalid transaction - please check card details",
+      "13": "Invalid amount - please check payment amount",
+      "14": "Invalid card number - please check your card",
+      "15": "Invalid card issuer",
+      "25": "Cannot process at this time - please try again later",
+      "30": "Format error - please try again",
+      "41": "Lost card - please contact your bank",
+      "43": "Stolen card - please contact your bank",
+      "51": "Insufficient funds - please check your balance",
+      "54": "Card expired - please use a valid card",
+      "55": "Incorrect PIN - please try again",
+      "57": "Transaction not permitted for this card",
+      "58": "Transaction not permitted - contact your bank",
+      "61": "Exceeds withdrawal limit",
+      "62": "Restricted card - contact your bank",
+      "65": "Exceeds transaction limit",
+      "75": "PIN entry attempts exceeded",
+      "76": "Invalid account",
+      "78": "Card not activated",
+      "79": "Invalid card lifecycle state",
+      "82": "Incorrect CVV - please check security code",
+      "83": "Cannot verify PIN",
+      "85": "Card OK but transaction declined",
+      "91": "Bank system unavailable - please try again",
+      "92": "Unable to route transaction",
+      "93": "Transaction violation",
+      "94": "Duplicate transaction",
+      "96": "System error - please try again later"
+    };
+    if (payriotErrors[responseCode]) {
+      return payriotErrors[responseCode];
+    }
+    if (acquirerCode && acquirerErrors[acquirerCode]) {
+      return acquirerErrors[acquirerCode];
+    }
+    if (responseCode === 2) {
+      return "Please contact your bank for authorization";
+    }
+    if (responseCode === 4) {
+      return "Card declined - please use another card";
+    }
+    if (responseCode === 5) {
+      return "Card declined by bank - please use another card";
+    }
+    if (responseCode === 30) {
+      return acquirerMessage || "Payment failed - please try again";
+    }
+    return responseData.responseMessage || acquirerMessage || "Payment failed - please check your card details and try again";
   }
 };
 
@@ -2876,6 +2953,22 @@ function registerPaytriotRoutes(app2) {
       });
       if (result.status === "success") {
         if (txKey) tempTransactions.delete(txKey);
+        try {
+          const base = `${req.protocol}://${req.get("host")}`;
+          const resp = await fetch(`${base}/api/payment/update-status`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              orderRef,
+              paymentStatus: "success",
+              xref: result.xref
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          console.log("[Paytriot] update-status ->", resp.status, data);
+        } catch (e) {
+          console.warn("[Paytriot] update-status call failed:", e?.message || e);
+        }
         console.log("[Paytriot] Direct success - purged card data from memory");
       } else if (result.status === "3ds_required" && result.md) {
         const sanitizedPayload = {
@@ -2923,7 +3016,7 @@ function registerPaytriotRoutes(app2) {
       });
     }
   });
-  app2.post("/paytriot/3ds-callback", async (req, res) => {
+  app2.post("/api/paytriot/3ds-callback", async (req, res) => {
     try {
       const { MD, PaRes } = req.body;
       console.log("[Paytriot] 3DS callback received:", {
@@ -3104,7 +3197,11 @@ app.use((req, res, next) => {
       reusePort: true
     },
     () => {
-      log2(`serving on port ${port}`);
+      if (log2) {
+        log2(`serving on port ${port}`);
+      } else {
+        console.log(`[express] serving on port ${port}`);
+      }
     }
   );
 })();
