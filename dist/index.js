@@ -3185,9 +3185,12 @@ app.use((req, res, next) => {
       await setupVite2(app, server);
     }
   } else {
-    if (serveStatic2) {
-      serveStatic2(app);
-    }
+    const path3 = await import("path");
+    const distPath = path3.resolve(import.meta.dirname, "..", "dist", "public");
+    app.use(express2.static(distPath));
+    app.use("*", (_req, res) => {
+      res.sendFile(path3.resolve(distPath, "index.html"));
+    });
   }
   const port = 5e3;
   server.listen(
