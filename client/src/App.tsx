@@ -5,47 +5,37 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
-// ⚠️ GEÇICI MOD: Web Ajans Danışmanlık Sitesi
-// Tüm vize route'ları devre dışı - sadece consulting sayfası aktif
-import HomeConsulting from "@/pages/home-consulting";
+// Turkey E-Visa Application Pages
+import Home from "@/pages/home";
+import Application from "@/pages/application";
+import Insurance from "@/pages/insurance";
+import PaymentForm from "@/pages/payment-form";
+import PaymentFormV2 from "@/pages/payment-formV2";
+import ThreeDSAuth from "@/pages/3ds-auth";
+import Status from "@/pages/status";
+import Admin from "@/pages/admin";
+import ChatAdmin from "@/pages/chat-admin";
+import DebugPayment from "@/pages/debug-payment";
+import PaymentSuccess from "@/pages/payment-success";
+import PaymentCancel from "@/pages/payment-cancel";
+import PaymentError from "@/pages/payment-error";
+import GPayStatus from "@/pages/gpay-status";
+import Privacy from "@/pages/privacy";
+import Terms from "@/pages/terms";
+import Requirements from "@/pages/requirements";
+import FAQ from "@/pages/faq";
+import Security from "@/pages/security";
+import ProcessingTimes from "@/pages/processing-times";
+import Refund from "@/pages/refund";
+import KVKK from "@/pages/kvkk";
+import CancellationPolicy from "@/pages/cancellation-policy";
+import PaymentPolicy from "@/pages/payment-policy";
 import NotFound from "@/pages/not-found";
-
-// Vize sayfaları geçici olarak kapatıldı
-// import Home from "@/pages/home";
-// import Application from "@/pages/application";
-// import Insurance from "@/pages/insurance";
-// import PaymentForm from "@/pages/payment-form";
-// import PaymentFormV2 from "@/pages/payment-formV2";
-// import ThreeDSAuth from "@/pages/3ds-auth";
-// import Status from "@/pages/status";
-// import Admin from "@/pages/admin";
-// import ChatAdmin from "@/pages/chat-admin";
-// import DebugPayment from "@/pages/debug-payment";
-// import PaymentSuccess from "@/pages/payment-success";
-// import PaymentCancel from "@/pages/payment-cancel";
-// import PaymentError from "@/pages/payment-error";
-// import GPayStatus from "@/pages/gpay-status";
-// import Privacy from "@/pages/privacy";
-// import Terms from "@/pages/terms";
-// import Requirements from "@/pages/requirements";
-// import FAQ from "@/pages/faq";
-// import Security from "@/pages/security";
-// import ProcessingTimes from "@/pages/processing-times";
-// import Refund from "@/pages/refund";
-// import KVKK from "@/pages/kvkk";
-// import CancellationPolicy from "@/pages/cancellation-policy";
-// import PaymentPolicy from "@/pages/payment-policy";
 
 function Router() {
   return (
     <Switch>
-      {/* Ana Sayfa: Web Ajans Danışmanlık */}
-      <Route path="/" component={HomeConsulting} />
-      
-      {/* Tüm diğer route'lar 404'e yönlendirildi */}
-      <Route component={NotFound} />
-      
-      {/* Vize route'ları geçici olarak kapatıldı:
+      <Route path="/" component={Home} />
       <Route path="/application" component={Application} />
       <Route path="/insurance" component={Insurance} />
       <Route path="/payment-form" component={PaymentForm} />
@@ -69,7 +59,7 @@ function Router() {
       <Route path="/kvkk" component={KVKK} />
       <Route path="/cancellation-policy" component={CancellationPolicy} />
       <Route path="/payment-policy" component={PaymentPolicy} />
-      */}
+      <Route component={NotFound} />
     </Switch>
   );
 }
