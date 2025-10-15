@@ -54,13 +54,10 @@ The system is built using a React 18 frontend with TypeScript, Wouter for routin
 - **Date Input**: Uses manual dropdowns for date selections for improved user control.
 
 ### Recent Fixes (October 13, 2025)
-- **TEMPORARY SITE CONVERSION**: ✅ COMPLETED - Site converted to web agency consulting theme
-  - **Change**: All visa routes disabled, home-consulting.tsx now serves as homepage
-  - **Branding**: DigiStudio web agency with purple/blue gradient design
-  - **Services**: Web Design, Mobile Apps, Custom Software development
-  - **Contact**: info@digistudio.com.tr, +90 (212) 555-0178, Levent, İstanbul
-  - **Reversion**: Uncomment visa routes in App.tsx to restore e-visa site
-  - **Status**: All visa content removed, 404 pages updated with consulting branding
+- **VISA SITE RESTORED**: ✅ COMPLETED - Turkey e-visa application site fully restored
+  - **Change**: All visa routes re-activated in App.tsx
+  - **Status**: Full e-visa application functionality restored with all pages operational
+  - **Previous conversion**: DigiStudio consulting site temporarily used, now reverted
 - **PRODUCTION DEPLOYMENT FIX**: ✅ COMPLETED - Fixed "Cannot GET /" error on production
   - **Root Cause #1**: `log` variable undefined in production mode causing "log2 is not a function"
   - **Root Cause #2**: Static file serving missing in production - `serveStatic` was undefined
